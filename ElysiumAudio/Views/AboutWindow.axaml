@@ -1,0 +1,168 @@
+<Window
+    x:Class="ElysiumAudio.AboutWindow"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:conv="using:ElysiumAudio.Converters"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:l10n="using:ElysiumAudio.Localization"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:vm="using:ElysiumAudio.ViewModels"
+    Title="{l10n:Localize AboutTitle}"
+    Width="560"
+    MinWidth="440"
+    d:DesignHeight="450"
+    d:DesignWidth="560"
+    x:DataType="vm:MainWindowViewModel"
+    Background="{StaticResource BrushBgBase}"
+    CanResize="False"
+    Foreground="{StaticResource BrushTextPrimary}"
+    Icon="/Assets/elysium.ico"
+    ShowInTaskbar="False"
+    SizeToContent="Height"
+    WindowStartupLocation="CenterOwner"
+    mc:Ignorable="d">
+    <Design.DataContext>
+        <vm:MainWindowViewModel />
+    </Design.DataContext>
+
+    <Window.Resources>
+        <conv:TextCaseConverter x:Key="TextCaseConverter" />
+    </Window.Resources>
+
+    <Grid
+        Margin="20"
+        RowDefinitions="Auto,Auto,Auto"
+        RowSpacing="12">
+
+        <!--  ================= IDENTIDAD =================  -->
+        <Border
+            Grid.Row="0"
+            Padding="20,18"
+            Background="{StaticResource BrushBgPanel}"
+            BorderBrush="{StaticResource BrushBorderDefault}"
+            BorderThickness="1"
+            CornerRadius="14">
+            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="16">
+                <Image
+                    Width="44"
+                    Height="44"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Source="/Assets/elysium-logo.png" />
+
+                <StackPanel
+                    Grid.Column="1"
+                    VerticalAlignment="Center"
+                    Spacing="6">
+                    <TextBlock
+                        FontSize="{StaticResource FontSizeXL}"
+                        FontWeight="Bold"
+                        Foreground="{StaticResource BrushTextPrimary}"
+                        Text="Elysium Audio" />
+
+                    <TextBlock
+                        FontSize="{StaticResource FontSizeSmall}"
+                        Foreground="{StaticResource BrushTextMuted}"
+                        Text="{l10n:Localize AppTagline}"
+                        TextWrapping="Wrap" />
+                </StackPanel>
+
+                <StackPanel
+                    Grid.Column="2"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Center"
+                    Spacing="5">
+                    <TextBlock
+                        HorizontalAlignment="Right"
+                        FontSize="{StaticResource FontSizeXS}"
+                        FontWeight="SemiBold"
+                        Foreground="{StaticResource BrushTextMuted}"
+                        LetterSpacing="0.8"
+                        Text="{l10n:Localize AppVersion}" />
+                    <TextBlock
+                        HorizontalAlignment="Right"
+                        FontSize="{StaticResource FontSizeXS}"
+                        FontWeight="SemiBold"
+                        Foreground="{StaticResource BrushAccent}"
+                        Text="{Binding Version}" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!--  ================= DETALLES =================  -->
+        <Border
+            Grid.Row="1"
+            Padding="16,14"
+            Background="{StaticResource BrushBgPanel}"
+            BorderBrush="{StaticResource BrushBorderDefault}"
+            BorderThickness="1"
+            CornerRadius="14">
+            <Grid
+                ColumnDefinitions="Auto,*"
+                ColumnSpacing="20"
+                RowDefinitions="Auto,Auto,Auto"
+                RowSpacing="12">
+                <!--  Autor  -->
+                <TextBlock
+                    FontSize="{StaticResource FontSizeSM}"
+                    FontWeight="SemiBold"
+                    Foreground="{StaticResource BrushTextMuted}"
+                    LetterSpacing="0.6"
+                    Text="{l10n:Localize AppAuthor}" />
+                <TextBlock
+                    Grid.Column="1"
+                    FontSize="{StaticResource FontSizeMedium}"
+                    Foreground="{StaticResource BrushTextPrimary}"
+                    Text="{Binding Author}"
+                    TextAlignment="Right" />
+                <!--  Copyright  -->
+                <TextBlock
+                    Grid.Row="1"
+                    FontSize="{StaticResource FontSizeSM}"
+                    FontWeight="SemiBold"
+                    Foreground="{StaticResource BrushTextMuted}"
+                    LetterSpacing="0.6"
+                    Text="Copyright" />
+                <TextBlock
+                    Grid.Row="1"
+                    Grid.Column="1"
+                    FontSize="{StaticResource FontSizeMedium}"
+                    Foreground="{StaticResource BrushTextPrimary}"
+                    Text="{Binding Copyright}"
+                    TextAlignment="Right"
+                    TextWrapping="Wrap" />
+                <!--  License  -->
+                <TextBlock
+                    Grid.Row="2"
+                    FontSize="{StaticResource FontSizeSM}"
+                    FontWeight="SemiBold"
+                    Foreground="{StaticResource BrushTextMuted}"
+                    LetterSpacing="0.6"
+                    Text="{l10n:Localize AppLicense}" />
+                <TextBlock
+                    Grid.Row="2"
+                    Grid.Column="1"
+                    FontSize="{StaticResource FontSizeMedium}"
+                    Foreground="{StaticResource BrushTextPrimary}"
+                    Text="MIT License"
+                    TextAlignment="Right"
+                    TextWrapping="Wrap" />
+            </Grid>
+        </Border>
+
+        <!--  ================= CERRAR =================  -->
+        <Border
+            Grid.Row="2"
+            Margin="0,2,0,0"
+            Padding="0,16,0,0"
+            BorderBrush="{StaticResource BrushBorderSubtle}"
+            BorderThickness="0,1,0,0">
+            <Button
+                HorizontalAlignment="Right"
+                Classes="dialog"
+                Click="OnCloseClick"
+                Content="{l10n:Localize Close}"
+                IsDefault="True" />
+        </Border>
+    </Grid>
+</Window>

@@ -57,7 +57,7 @@
                 HorizontalAlignment="Center"
                 VerticalAlignment="Center"
                 StartAngle="0"
-                Stroke="{StaticResource BrushAccentRosa}"
+                Stroke="{StaticResource BrushAccent}"
                 StrokeLineCap="Round"
                 StrokeThickness="3"
                 SweepAngle="82" />

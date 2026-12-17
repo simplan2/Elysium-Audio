@@ -88,12 +88,12 @@ namespace ElysiumAudio.Controls
             double thumbY = bounds.Height - (percentage * bounds.Height);
 
             // 1. Dibujar el Carril de Fondo Oscuro (Estático)
-            context.FillRectangle(new SolidColorBrush(Color.Parse("#14181F")), new Rect(centerX - 2, 0, 4, bounds.Height), 2);
+            context.FillRectangle(new SolidColorBrush(Color.Parse("#0A0C0F")), new Rect(centerX - 2, 0, 4, bounds.Height), 2);
 
             // 2. Dibujar el Tramo Inferior de Neón Azul (Dinámico)
             if (thumbY < bounds.Height)
             {
-                context.FillRectangle(new SolidColorBrush(Color.Parse("#00A2FF")), new Rect(centerX - 2, thumbY, 4, bounds.Height - thumbY), 2);
+                context.FillRectangle(new SolidColorBrush(Color.Parse("#4FA8FF")), new Rect(centerX - 2, thumbY, 4, bounds.Height - thumbY), 2);
             }
 
             // 3. Dibujar el Botón Metálico (Thumb) usando métodos estándar de Avalonia
@@ -103,23 +103,22 @@ namespace ElysiumAudio.Controls
                 StartPoint = new RelativePoint(0, 0, RelativeUnit.Relative),
                 EndPoint = new RelativePoint(0, 1, RelativeUnit.Relative),
                 GradientStops = {
-                new GradientStop(Color.Parse("#737A85"), 0.0),
-                new GradientStop(Color.Parse("#4A5059"), 0.3),
-                new GradientStop(Color.Parse("#2B3036"), 0.7),
-                new GradientStop(Color.Parse("#1C1F24"), 1.0)
+                new GradientStop(Color.Parse("#454C55"), 0.0),
+                new GradientStop(Color.Parse("#30363D"), 0.35),
+                new GradientStop(Color.Parse("#1B1F24"), 1.0)
             }
             };
 
             // Base redonda del botón metálico
             context.FillRectangle(gradient, thumbRect, 5);
-            // Borde negro del botón
-            context.DrawRectangle(new Pen(Brushes.Black, 1), thumbRect, 5);
+            // Borde del botón
+            context.DrawRectangle(new Pen(new SolidColorBrush(Color.Parse("#0A0C0F")), 1), thumbRect, 5);
 
             // Brillo superior blanco sutil
-            context.FillRectangle(new SolidColorBrush(Color.Parse("#55FFFFFF")), new Rect(centerX - 12, thumbY - 18, 24, 1), 0);
+            context.FillRectangle(new SolidColorBrush(Color.Parse("#33FFFFFF")), new Rect(centerX - 12, thumbY - 18, 24, 1), 0);
 
             // Línea central indicadora azul brillante
-            context.FillRectangle(new SolidColorBrush(Color.Parse("#00A2FF")), new Rect(centerX - 12, thumbY - 1, 24, 2), 0);
+            context.FillRectangle(new SolidColorBrush(Color.Parse("#4FA8FF")), new Rect(centerX - 12, thumbY - 1, 24, 2), 0);
         }
     }
 }

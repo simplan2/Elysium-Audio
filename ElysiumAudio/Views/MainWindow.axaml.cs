@@ -35,18 +35,24 @@ namespace ElysiumAudio.Views
             InitializeComponent();
 
             // Buscamos el contenedor central por su nombre y le asignamos los eventos de arrastre
-            var dropZone = this.FindControl<Border>("DropZoneBorder");
-            var dropZoneRight = this.FindControl<Border>("DropZoneRight");
-            if (dropZone != null)
-            {
-                dropZone.AddHandler(DragDrop.DragOverEvent, OnDragOver);
-                dropZone.AddHandler(DragDrop.DropEvent, OnDrop);
-            }
-            if(dropZoneRight != null)
-            {
-                dropZoneRight.AddHandler(DragDrop.DragOverEvent, OnDragOver);
-                dropZoneRight.AddHandler(DragDrop.DropEvent, OnDrop);
-            }
+            ConfigureDropTarget(this.FindControl<Border>("DropZoneBorder"));
+            ConfigureDropTarget(this.FindControl<Border>("DropZoneRight"));
+        }
+
+        /// <summary>
+        /// Enlaza una zona como destino de arrastre. Usamos Tunnel + Bubble y
+        /// handledEventsToo para que el arrastre siga funcionando aunque un hijo
+        /// (por ejemplo el DataGrid o una fila) marque el evento como manejado.
+        /// </summary>
+        private void ConfigureDropTarget(Control? target)
+        {
+            if (target == null) return;
+
+            DragDrop.SetAllowDrop(target, true);
+            var strategies = RoutingStrategies.Tunnel | RoutingStrategies.Bubble;
+            target.AddHandler(DragDrop.DragEnterEvent, OnDragOver, strategies, handledEventsToo: true);
+            target.AddHandler(DragDrop.DragOverEvent, OnDragOver, strategies, handledEventsToo: true);
+            target.AddHandler(DragDrop.DropEvent, OnDrop, strategies, handledEventsToo: true);
         }
 
         // Supr quita de la lista lo que esté seleccionado en la tabla. Va por KeyDown
@@ -158,6 +164,23 @@ namespace ElysiumAudio.Views
         private async void OnSettingsMenuClick(object? sender, RoutedEventArgs e)
         {
             await ShowSettingsAsync();
+        }
+
+        // Abre el modal de Acerca de la app
+        private async void OnAboutMenuClick(object? sender, RoutedEventArgs e)
+        {
+            try
+            {
+                var dialog = new AboutWindow() { DataContext = ViewModel };
+                await dialog.ShowDialog(this);
+            }
+            catch (Exception ex)
+            {
+                if (ViewModel is { } vm)
+                {
+                    vm.SystemStatus = ex.Message;
+                }
+            }
         }
 
         private async Task ShowSettingsAsync()

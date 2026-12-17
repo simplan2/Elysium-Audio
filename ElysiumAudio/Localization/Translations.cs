@@ -27,7 +27,7 @@ namespace ElysiumAudio.Localization
             ["GridLufs"] = "LUFS",
             ["GridPeak"] = "Pico dBTP",
             ["GridNormLufs"] = "Norm LUFS",
-            ["GridNormPeak"] = "Norm Pico dBTP",
+            ["GridNormPeak"] = "Norm Pico",
 
             // --- Estado vacío de la cola ---
             ["DropHintTitle"] = "Suelta aquí archivos o carpetas WAV / FLAC",
@@ -37,6 +37,7 @@ namespace ElysiumAudio.Localization
             ["OutputFormat"] = "FORMATO DE SALIDA",
             ["OutputDirectory"] = "DIRECTORIO DE SALIDA",
             ["ExploreDirectory"] = "EXPLORAR DIRECTORIO",
+            ["OpenShort"] = "ABRIR",
 
             // --- Selector de función ---
             ["Analyze"] = "Analizar",
@@ -186,8 +187,11 @@ namespace ElysiumAudio.Localization
             ["OutputFolder"] = "Carpeta de salida",
             ["ChooseFolder"] = "Elegir carpeta…",
             ["About"] = "Acerca de",
+            ["AboutTitle"] = "Acerca de Elysium Audio",
             ["AppVersion"] = "Versión",
             ["AppAuthor"] = "Autor",
+            ["AppLicense"] = "Licencia",
+            ["AppTagline"] = "Normalización y análisis de loudness para mastering",
             ["Close"] = "Cerrar",
         };
 
@@ -207,7 +211,7 @@ namespace ElysiumAudio.Localization
             ["GridLufs"] = "LUFS",
             ["GridPeak"] = "Peak dBTP",
             ["GridNormLufs"] = "Norm LUFS",
-            ["GridNormPeak"] = "Norm Peak dBTP",
+            ["GridNormPeak"] = "Norm Peak",
 
             ["DropHintTitle"] = "Drop WAV / FLAC files or folders here",
             ["DropHintSubtitle"] = "Or use Add Files / Add Folder to build the queue",
@@ -215,6 +219,7 @@ namespace ElysiumAudio.Localization
             ["OutputFormat"] = "OUTPUT FORMAT",
             ["OutputDirectory"] = "OUTPUT DIRECTORY",
             ["ExploreDirectory"] = "EXPLORE DIRECTORY",
+            ["OpenShort"] = "OPEN",
 
             ["Analyze"] = "Analyze",
             ["Normalize"] = "Normalize",
@@ -350,8 +355,11 @@ namespace ElysiumAudio.Localization
             ["OutputFolder"] = "Output folder",
             ["ChooseFolder"] = "Choose folder…",
             ["About"] = "About",
+            ["AboutTitle"] = "About Elysium Audio",
             ["AppVersion"] = "Version",
             ["AppAuthor"] = "Author",
+            ["AppLicense"] = "License",
+            ["AppTagline"] = "Loudness normalization and analysis for mastering",
             ["Close"] = "Close",
         };
     }

@@ -79,8 +79,8 @@ namespace ElysiumAudio.Controls
             //new SolidColorBrush(Color.Parse("#10141F"));
         new SolidColorBrush(Color.Parse("Transparent"));
 
-        // Arco activo — degradé AccentPrimary -> AccentSkyblue, en la dirección
-        // del recorrido del knob (abajo-izquierda -> abajo-derecha), como bg_degrade.
+        // Arco activo — degradé AccentPrimary -> AccentCyan, en la dirección
+        // del recorrido del knob (abajo-izquierda -> abajo-derecha).
         private static readonly IBrush ValueBrush =
             new LinearGradientBrush
             {
@@ -88,30 +88,30 @@ namespace ElysiumAudio.Controls
                 EndPoint = new RelativePoint(1, 1, RelativeUnit.Relative),
                 GradientStops =
                 {
-                    new GradientStop(Color.Parse("#6AAAFF"), 0.0),
-                    new GradientStop(Color.Parse("#64F2FA"), 1.0),
+                    new GradientStop(Color.Parse("#6FB6FF"), 0.0),
+                    new GradientStop(Color.Parse("#45C8F5"), 1.0),
                 },
             };
 
-        // Ticks inactivos — gris azulado apagado (TextMuted / BorderStrong) 7F8995 4D5773
+        // Ticks inactivos — gris azulado apagado (TextMuted)
         private static readonly IBrush TickBrush =
-            new SolidColorBrush(Color.Parse("#8B96A3"));
+            new SolidColorBrush(Color.Parse("#7F8894"));
 
-        // Ticks activos + aguja — versión clara de AccentSkyblue, visible sobre el disco A9CCFF
+        // Ticks activos + aguja — casi blanco para máxima legibilidad
         private static readonly IBrush ActiveTickBrush =
-            new SolidColorBrush(Color.Parse("#BED0E5"));
+            new SolidColorBrush(Color.Parse("#E7EAEE"));
 
-        // Centro del knob — BgPanelAlt (#0F131C)
+        // Centro del knob — BgPanelAlt (#0E1013)
         private static readonly IBrush CenterBrush =
-            new SolidColorBrush(Color.Parse("#0F131C"));
+            new SolidColorBrush(Color.Parse("#0E1013"));
 
-        // Aro exterior — BorderStrong (#37415A), sutil
+        // Aro exterior — sutil
         private static readonly IBrush OuterRingBrush =
             new SolidColorBrush(Color.Parse("Transparent"));
 
-        // Borde del disco central — BorderDefault (#2A3346)
+        // Borde del disco central — BorderDefault (#292E35)
         private static readonly IBrush CenterBorderBrush =
-            new SolidColorBrush(Color.Parse("#2A3346"));
+            new SolidColorBrush(Color.Parse("#292E35"));
 
         // ==================== CONSTRUCTOR ESTÁTICO ====================
 

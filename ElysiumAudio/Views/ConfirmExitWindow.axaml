@@ -4,48 +4,64 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:l10n="using:ElysiumAudio.Localization"
     Title="Cerrar Elysium Audio"
-    Width="450"
-    Height="210"
-    MinWidth="400"
-    MinHeight="190"
-    Background="{StaticResource BrushBgPanel}"
+    Width="470"
+    SizeToContent="Height"
+    MinWidth="420"
+    Background="{StaticResource BrushBgBase}"
     CanResize="False"
     Foreground="{StaticResource BrushTextPrimary}"
     Topmost="True"
     WindowStartupLocation="CenterOwner">
 
     <Border
+        Margin="14"
+        Padding="24,22"
         Background="{StaticResource BrushBgPanel}"
         BorderBrush="{StaticResource BrushBorderDefault}"
         BorderThickness="1"
-        CornerRadius="12">
-        <StackPanel Margin="26,22,26,22" Spacing="12">
-            <TextBlock
-                FontSize="{StaticResource FontSizeDisplay}"
-                FontWeight="SemiBold"
-                Foreground="{StaticResource BrushTextPrimary}"
-                Text="{l10n:Localize ConfirmExitTitle}" />
+        CornerRadius="14">
+        <StackPanel Spacing="14">
+
+            <StackPanel Orientation="Horizontal" Spacing="14">
+				<Path
+					 Width="21"
+					 Height="21"
+					 HorizontalAlignment="Center"
+					 VerticalAlignment="Center"
+					 Data="M12,2 L22,20 H2 Z M12,8 V13 M12,16.5 V17.5"
+					 Stretch="Uniform"
+					 Stroke="{StaticResource BrushWarning}"
+					 StrokeJoin="Round"
+					 StrokeLineCap="Round"
+					 StrokeThickness="1.8" />
+
+                <TextBlock
+                    VerticalAlignment="Center"
+                    FontSize="{StaticResource FontSizeDisplay}"
+                    FontWeight="SemiBold"
+                    Foreground="{StaticResource BrushTextPrimary}"
+                    Text="{l10n:Localize ConfirmExitTitle}" />
+            </StackPanel>
 
             <TextBlock
                 FontSize="{StaticResource FontSizeBase}"
                 Foreground="{StaticResource BrushTextSecondary}"
                 LineHeight="20"
-                MaxLines="2"
                 Text="{l10n:Localize ConfirmExitMessage}"
-                TextTrimming="CharacterEllipsis"
-                TextWrapping="NoWrap" />
+                TextWrapping="Wrap" />
 
             <StackPanel
-                Margin="0,12,0,0"
+                Margin="0,8,0,0"
                 HorizontalAlignment="Right"
                 Orientation="Horizontal"
                 Spacing="10">
                 <Button
-                    Classes="ghost"
-                    Click="OnContinueClick"
-                    Content="{l10n:Localize ContinueProcessing}" />
-                <Button
                     Classes="main"
+                    Click="OnContinueClick"
+                    Content="{l10n:Localize ContinueProcessing}"
+                    IsDefault="True" />
+                <Button
+                    Classes="danger"
                     Click="OnExitClick"
                     Content="{l10n:Localize CancelAndExit}" />
             </StackPanel>

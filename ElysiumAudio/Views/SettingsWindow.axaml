@@ -2,15 +2,16 @@
     x:Class="ElysiumAudio.Views.SettingsWindow"
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:conv="using:ElysiumAudio.Converters"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:l10n="using:ElysiumAudio.Localization"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:vm="using:ElysiumAudio.ViewModels"
-    Title="Ajustes"
-    Width="520"
-    MinWidth="440"
-    d:DesignHeight="420"
-    d:DesignWidth="520"
+    Title="{l10n:Localize SettingsTitle}"
+    Width="560"
+    MinWidth="460"
+    d:DesignHeight="460"
+    d:DesignWidth="560"
     x:DataType="vm:MainWindowViewModel"
     Background="{StaticResource BrushBgBase}"
     CanResize="False"
@@ -25,10 +26,14 @@
         <vm:MainWindowViewModel />
     </Design.DataContext>
 
+    <Window.Resources>
+        <conv:TextCaseConverter x:Key="TextCaseConverter" />
+    </Window.Resources>
+
     <Grid
-        Margin="18"
-        RowDefinitions="Auto,Auto,Auto,Auto"
-        RowSpacing="16">
+        Margin="20"
+        RowDefinitions="Auto,Auto,Auto"
+        RowSpacing="12">
 
         <!--  ================= IDIOMA =================  -->
         <Border
@@ -37,14 +42,17 @@
             Background="{StaticResource BrushBgPanel}"
             BorderBrush="{StaticResource BrushBorderDefault}"
             BorderThickness="1"
-            CornerRadius="12">
-            <Grid ColumnDefinitions="*, 100" ColumnSpacing="10">
+            CornerRadius="14">
+            <Grid ColumnDefinitions="*, Auto" ColumnSpacing="12">
                 <TextBlock
                     VerticalAlignment="Center"
-                    FontSize="{StaticResource FontSizeLarge}"
+                    FontSize="{StaticResource FontSizeSM}"
                     FontWeight="SemiBold"
-                    Foreground="{StaticResource TextAccentSecondary}"
-                    Text="{l10n:Localize Language}" />
+                    Foreground="{StaticResource BrushTextMuted}"
+                    LetterSpacing="1.2"
+                    Text="{l10n:Localize Language,
+                                         Converter={StaticResource TextCaseConverter},
+                                         ConverterParameter=upper}" />
 
                 <!--
                     El cambio se aplica en vivo: LocalizationManager notifica a los
@@ -52,7 +60,7 @@
                 -->
                 <Border
                     Grid.Column="1"
-                    Width="80"
+                    Width="86"
                     Padding="3"
                     HorizontalAlignment="Right"
                     Background="{StaticResource BrushBgInput}"
@@ -61,24 +69,24 @@
                     CornerRadius="999">
                     <Grid HorizontalAlignment="Stretch" ColumnDefinitions="*,*">
                         <Button
-                            Height="24"
+                            Height="26"
                             Padding="2"
                             Classes="segment"
                             Classes.active="{Binding !IsEnglish}"
                             Command="{Binding SetLanguageCommand}"
                             CommandParameter="es"
-                            FontSize="{StaticResource FontSizeSmall}">
+                            FontSize="{StaticResource FontSizeXS}">
                             <TextBlock Text="ES" />
                         </Button>
                         <Button
                             Grid.Column="1"
-                            Height="24"
-                            Padding="2,2"
+                            Height="26"
+                            Padding="2"
                             Classes="segment"
                             Classes.active="{Binding IsEnglish}"
                             Command="{Binding SetLanguageCommand}"
                             CommandParameter="en"
-                            FontSize="{StaticResource FontSizeSmall}">
+                            FontSize="{StaticResource FontSizeXS}">
                             <TextBlock Text="EN" />
                         </Button>
                     </Grid>
@@ -93,13 +101,16 @@
             Background="{StaticResource BrushBgPanel}"
             BorderBrush="{StaticResource BrushBorderDefault}"
             BorderThickness="1"
-            CornerRadius="12">
+            CornerRadius="14">
             <StackPanel Spacing="10">
                 <TextBlock
-                    FontSize="{StaticResource FontSizeLarge}"
+                    FontSize="{StaticResource FontSizeSM}"
                     FontWeight="SemiBold"
-                    Foreground="{StaticResource TextAccentSecondary}"
-                    Text="{l10n:Localize OutputFolder}" />
+                    Foreground="{StaticResource BrushTextMuted}"
+                    LetterSpacing="1.2"
+                    Text="{l10n:Localize OutputFolder,
+                                         Converter={StaticResource TextCaseConverter},
+                                         ConverterParameter=upper}" />
 
                 <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
                     <TextBox
@@ -114,90 +125,43 @@
                     <Button
                         Grid.Column="1"
                         VerticalAlignment="Stretch"
-                        Classes="ghostNoZoom"
+                        Classes="field"
                         Command="{Binding SelectOutputDirectoryCommand}">
-                        <TextBlock
-                            FontSize="{StaticResource FontSizeSmall}"
-                            Foreground="{StaticResource BrushTextSecondary}"
-                            Text="{l10n:Localize ChooseFolder}" />
+                        <StackPanel Orientation="Horizontal" Spacing="7">
+                            <Path
+                                Width="14"
+                                Height="14"
+                                VerticalAlignment="Center"
+                                Data="M3,7 C3,5.9 3.9,5 5,5 H9 L11,7 H19 C20.1,7 21,7.9 21,9 V17 C21,18.1 20.1,19 19,19 H5 C3.9,19 3,18.1 3,17 Z"
+                                Stretch="Uniform"
+                                Stroke="{StaticResource BrushAccent}"
+                                StrokeJoin="Round"
+                                StrokeThickness="1.5" />
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                FontSize="{StaticResource FontSizeSmall}"
+                                FontWeight="SemiBold"
+                                Foreground="{StaticResource BrushTextPrimary}"
+                                Text="{l10n:Localize ChooseFolder}" />
+                        </StackPanel>
                     </Button>
                 </Grid>
             </StackPanel>
         </Border>
 
-        <!--  ================= ACERCA DE =================  -->
+        <!--  ================= CERRAR =================  -->
         <Border
             Grid.Row="2"
-            Padding="16,14"
-            Background="{StaticResource BrushBgPanel}"
-            BorderBrush="{StaticResource BrushBorderDefault}"
-            BorderThickness="1"
-            CornerRadius="12">
-            <StackPanel Spacing="10">
-                <TextBlock
-                    FontSize="{StaticResource FontSizeLarge}"
-                    FontWeight="SemiBold"
-                    Foreground="{StaticResource TextAccentSecondary}"
-                    Text="{l10n:Localize About}" />
-
-                <Grid ColumnDefinitions="48,*" ColumnSpacing="8">
-                    <Image Height="42" Source="/Assets/elysium-logo.png" />
-                    <StackPanel Grid.Column="1" Spacing="4">
-                       
-                            <StackPanel
-                                Grid.Row="0"
-                                Orientation="Horizontal"
-                                Spacing="5">
-                                <TextBlock
-                                    FontSize="{StaticResource FontSizeSmall}"
-                                    Foreground="{StaticResource BrushTextSecondary}"
-                                    Text="{l10n:Localize AppVersion}" />
-
-                                <TextBlock
-                                    FontSize="{StaticResource FontSizeSmall}"
-                                    Foreground="{StaticResource BrushTextSecondary}"
-                                    Text="{Binding Version}" />
-                            </StackPanel>
-
-                            <StackPanel
-                                Grid.Row="1"
-                                Orientation="Horizontal"
-                                Spacing="5">
-                                <TextBlock
-                                    Grid.Row="1"
-                                    FontSize="{StaticResource FontSizeSmall}"
-                                    Foreground="{StaticResource BrushTextSecondary}"
-                                    Text="{l10n:Localize AppAuthor}" />
-                                <TextBlock
-                                    Grid.Row="1"
-                                    Grid.Column="1"
-                                    FontSize="{StaticResource FontSizeSmall}"
-                                    Foreground="{StaticResource BrushTextSecondary}"
-                                    Text="{Binding Author}" />
-                            </StackPanel>
-
-
-                        
-                        <TextBlock
-                            Grid.Row="2"
-                            Grid.ColumnSpan="2"
-                            FontSize="{StaticResource FontSizeSmall}"
-                            Foreground="{StaticResource BrushTextSecondary}"
-                            Text="{Binding Copyright}" />
-                    </StackPanel>
-
-                </Grid>
-            </StackPanel>
+            Margin="0,2,0,0"
+            Padding="0,14,0,0"
+            BorderBrush="{StaticResource BrushBorderSubtle}"
+            BorderThickness="0,1,0,0">
+            <Button
+                HorizontalAlignment="Right"
+                Classes="dialog"
+                Click="OnCloseClick"
+                Content="{l10n:Localize Close}"
+                IsDefault="True" />
         </Border>
-
-        <!--  ================= CERRAR =================  -->
-        <Button
-            Grid.Row="3"
-            Width="140"
-            HorizontalAlignment="Right"
-            HorizontalContentAlignment="Center"
-            Classes="main"
-            Click="OnCloseClick"
-            Content="{l10n:Localize Close}" />
     </Grid>
 </Window>

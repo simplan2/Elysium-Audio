@@ -1,82 +1,105 @@
-<ResourceDictionary
-    xmlns="https://github.com/avaloniaui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <!-- =====================================================================
-         PALETA GLOBAL DE ELYSIUM AUDIO
-         Dark theme profesional con acentos azul / violeta / verde.
-         Todos los colores se definen una sola vez y se reutilizan vía
-         StaticResource en el resto de la aplicación.
-         ===================================================================== -->
+    <!--
+        =====================================================================
+        ELYSIUM AUDIO · DESIGN TOKENS
+        Sistema de color "instrument-grade": superficies grafito neutras,
+        un único acento azul eléctrico y semánticos reservados para estado.
+        Inspirado en la contención cromática de FabFilter / iZotope / Studio One.
+        =====================================================================
+    -->
 
-    <!-- Superficies -->
-    <Color x:Key="BgBase">#0C0E12</Color>
-    <Color x:Key="BgPanel">#161924</Color>
-    <Color x:Key="BgPanelAlt">#0C0F16</Color>
-    <Color x:Key="BgInput">#0D0F16</Color>
-    <Color x:Key="BgElevated">#1A1E2D</Color>
-    <Color x:Key="BgButton">#151B2A</Color>
-    <!--<Color x:Key="BgControl">#1F293D</Color>-->
-	
-	
+    <!--  ============================ SUPERFICIES ============================  -->
+    <!--  Fondo de la ventana (lo más profundo)  -->
+    <Color x:Key="BgBase">#0A0B0D</Color>
+    <!--  Paneles principales  -->
+    <Color x:Key="BgPanel">#13151A</Color>
+    <!--  Superficies hundidas / tarjetas interiores  -->
+    <Color x:Key="BgPanelAlt">#0E1013</Color>
+    <!--  Inputs y campos  -->
+    <Color x:Key="BgInput">#0A0C0F</Color>
+    <!--  Hover / elevación  -->
+    <Color x:Key="BgElevated">#1B1F25</Color>
+    <!--  Botones neutros  -->
+    <Color x:Key="BgButton">#171A1F</Color>
+    <Color x:Key="BgButtonHover">#22272E</Color>
+    <!--  Scrim de modales  -->
+    <Color x:Key="BgOverlay">#050608</Color>
+    <Color x:Key="BgPopup">#15181C</Color>
 
-    <!-- Bordes -->
-    <Color x:Key="BorderSubtle">#1E2433</Color>
-    <Color x:Key="BorderDefault">#2A3346</Color>
-    <Color x:Key="BorderStrong">#37415A</Color>
+    <!--  Filas del grid  -->
+    <Color x:Key="RowHover">#181A25</Color>
+    <Color x:Key="RowSelected">#1D283C</Color>
+    <Color x:Key="RowSelectedHover">#24364D</Color>
 
-    <!-- Texto -->
-    <Color x:Key="TextPrimary">#D5D9E0</Color>
-    <Color x:Key="TextSecondary">#98A2B3</Color>
-    <Color x:Key="TextMuted">#636F8A</Color>
+    <!--  ============================ BORDES ============================  -->
+    <Color x:Key="BorderSubtle">#1D2126</Color>
+    <Color x:Key="BorderDefault">#292E35</Color>
+    <Color x:Key="BorderStrong">#3A414A</Color>
+    <Color x:Key="BorderAccent">#34506E</Color>
+
+    <!--  ============================ TEXTO ============================  -->
+    <Color x:Key="TextPrimary">#E7EAEE</Color>
+    <Color x:Key="TextSecondary">#A6ADB8</Color>
+    <Color x:Key="TextMuted">#6F7883</Color>
     <Color x:Key="TextOnAccent">#FFFFFF</Color>
-    <Color x:Key="TextAccentSecondary">#A5B3C7</Color>
+    <Color x:Key="TextAccentSecondary">#B9C4D2</Color>
 
-    <!-- Acentos primarios -->
-    <Color x:Key="AccentPrimary">#20A3FA</Color>
-    <Color x:Key="AccentPrimaryHover">#5E93FF</Color>
-    <Color x:Key="AccentPrimaryPress">#4674E8</Color>
-    <Color x:Key="AccentPrimaryDim">#233E5C</Color> 
+    <!--  ============================ ACENTO ============================  -->
+    <Color x:Key="AccentPrimary">#4FA8FF</Color>
+    <Color x:Key="AccentPrimaryHover">#74BCFF</Color>
+    <Color x:Key="AccentPrimaryPress">#3A8FE0</Color>
+    <Color x:Key="AccentPrimaryDim">#243853</Color>
 
-    <!-- Acentos secundarios -->
-    <Color x:Key="AccentViolet">#A78BFA</Color>
-    <Color x:Key="AccentTeal">#2DD4BF</Color>
-    <Color x:Key="AccentGreen">#34D399</Color>
-    <Color x:Key="AccentAmber">#F59E0B</Color>
-    <Color x:Key="AccentCyan">#38BDF8</Color>
-    <Color x:Key="AccentRed">#F06464</Color>
-	<Color x:Key="AccentRosa">#BA7AE2</Color>
-	<Color x:Key="AccentSkyblue">#6EADFF</Color>
-	
-    <!-- Estado -->
-    <Color x:Key="Success">#34D399</Color>
-    <Color x:Key="Warning">#FBBF24</Color>
-    <Color x:Key="Error">#F87171</Color>
-    <Color x:Key="Info">#38BDF8</Color>
+    <!--  Acentos de apoyo (medidores y categorías, nunca decorativos)  -->
+    <Color x:Key="AccentSkyblue">#6FB6FF</Color>
+    <Color x:Key="AccentCyan">#45C8F5</Color>
+    <Color x:Key="AccentTeal">#3FD0C0</Color>
+    <Color x:Key="AccentGreen">#44D69A</Color>
+    <Color x:Key="AccentAmber">#F2B23E</Color>
+    <Color x:Key="AccentViolet">#9D8CFF</Color>
+    <Color x:Key="AccentRosa">#C08BF5</Color>
+    <Color x:Key="AccentRed">#F47270</Color>
 
-    <!-- Brushes -->
+    <!--  ============================ ESTADO ============================  -->
+    <Color x:Key="Success">#44D69A</Color>
+    <Color x:Key="Warning">#F2B23E</Color>
+    <Color x:Key="Error">#F47270</Color>
+    <Color x:Key="Info">#45C8F5</Color>
+
+    <!--  ============================ BRUSHES ============================  -->
     <SolidColorBrush x:Key="BrushBgBase" Color="{StaticResource BgBase}" />
     <SolidColorBrush x:Key="BrushBgPanel" Color="{StaticResource BgPanel}" />
     <SolidColorBrush x:Key="BrushBgPanelAlt" Color="{StaticResource BgPanelAlt}" />
     <SolidColorBrush x:Key="BrushBgInput" Color="{StaticResource BgInput}" />
     <SolidColorBrush x:Key="BrushBgElevated" Color="{StaticResource BgElevated}" />
     <SolidColorBrush x:Key="BrushBgButton" Color="{StaticResource BgButton}" />
-    <!--<SolidColorBrush x:Key="BrushBgControl" Color="{StaticResource BgControl}" />-->
+    <SolidColorBrush x:Key="BrushBgButtonHover" Color="{StaticResource BgButtonHover}" />
+    <SolidColorBrush x:Key="BrushBgOverlay" Color="{StaticResource BgOverlay}" />
+    <SolidColorBrush x:Key="BrushBgPopup" Color="{StaticResource BgPopup}" />
+    <SolidColorBrush x:Key="BrushBgScrim" Color="{StaticResource BgOverlay}" />
+
+    <SolidColorBrush x:Key="BrushRowHover" Color="{StaticResource RowHover}" />
+    <SolidColorBrush x:Key="BrushRowSelected" Color="{StaticResource RowSelected}" />
+    <SolidColorBrush x:Key="BrushRowSelectedHover" Color="{StaticResource RowSelectedHover}" />
 
     <SolidColorBrush x:Key="BrushBorderSubtle" Color="{StaticResource BorderSubtle}" />
     <SolidColorBrush x:Key="BrushBorderDefault" Color="{StaticResource BorderDefault}" />
     <SolidColorBrush x:Key="BrushBorderStrong" Color="{StaticResource BorderStrong}" />
+    <SolidColorBrush x:Key="BrushBorderAccent" Color="{StaticResource BorderAccent}" />
 
     <SolidColorBrush x:Key="BrushTextPrimary" Color="{StaticResource TextPrimary}" />
     <SolidColorBrush x:Key="BrushTextSecondary" Color="{StaticResource TextSecondary}" />
     <SolidColorBrush x:Key="BrushTextMuted" Color="{StaticResource TextMuted}" />
     <SolidColorBrush x:Key="BrushTextOnAccent" Color="{StaticResource TextOnAccent}" />
     <SolidColorBrush x:Key="BrushAccentSecondary" Color="{StaticResource TextAccentSecondary}" />
+    <SolidColorBrush x:Key="BrushTextSelection" Color="#554FA8FF" />
 
     <SolidColorBrush x:Key="BrushAccent" Color="{StaticResource AccentPrimary}" />
     <SolidColorBrush x:Key="BrushAccentHover" Color="{StaticResource AccentPrimaryHover}" />
     <SolidColorBrush x:Key="BrushAccentPress" Color="{StaticResource AccentPrimaryPress}" />
     <SolidColorBrush x:Key="BrushAccentDim" Color="{StaticResource AccentPrimaryDim}" />
+    <SolidColorBrush x:Key="BrushAccentTint" Color="#26263E52" />
 
     <SolidColorBrush x:Key="BrushAccentViolet" Color="{StaticResource AccentViolet}" />
     <SolidColorBrush x:Key="BrushAccentTeal" Color="{StaticResource AccentTeal}" />
@@ -91,98 +114,108 @@
     <SolidColorBrush x:Key="BrushError" Color="{StaticResource Error}" />
     <SolidColorBrush x:Key="BrushInfo" Color="{StaticResource Info}" />
 
-	<LinearGradientBrush x:Key="bg_degrade" StartPoint="0,0" EndPoint="100%,0%">
-		<GradientStop Color="#1B2232" Offset="0.0"/>
-		<GradientStop Color="#2C3650" Offset="0.5"/>
-		<GradientStop Color="#1B2232" Offset="1.0"/>
+    <!--  ============================ GRADIENTES ============================  -->
+    <!--  Segmento activo: tinte de acento con muy poco contraste interno  -->
+    <LinearGradientBrush x:Key="bg_degrade" StartPoint="0%,0%" EndPoint="0%,100%">
+        <GradientStop Offset="0.0" Color="#1F3349" />
+        <GradientStop Offset="1.0" Color="#182839" />
+    </LinearGradientBrush>
+
+    <!--  Tarjeta de medidores: ligera elevación vertical  -->
+    <LinearGradientBrush x:Key="BrushBgControl" StartPoint="0%,0%" EndPoint="0%,100%">
+        <GradientStop Offset="0.0" Color="#171B21" />
+        <GradientStop Offset="1.0" Color="#101317" />
+    </LinearGradientBrush>
+
+    <!--
+        Segmento activo del control modo (Analizar / Normalizar): superficie
+        grafito elevada sobre el track hundido. Sin azul de relleno, para que
+        el único relleno de acento siga siendo el botón del batch.
+    -->
+	<LinearGradientBrush x:Key="segment_bg_degrade" StartPoint="0%,0%" EndPoint="0%,100%">
+		<GradientStop Offset="0.0" Color="#293038" />
+		<GradientStop Offset="1.0" Color="#21262C" />
 	</LinearGradientBrush>
+    <!--<LinearGradientBrush x:Key="segment_bg_degrade" StartPoint="0%,0%" EndPoint="0%,100%">
+        <GradientStop Offset="0.0" Color="#2A3038" />
+        <GradientStop Offset="1.0" Color="#20252C" />
+    </LinearGradientBrush>-->
 
-	<LinearGradientBrush x:Key="BrushBgControl" StartPoint="0,0" EndPoint="100%,0%">
-		<GradientStop Color="#181E2E" Offset="0.0"/>
-		<GradientStop Color="#20293D" Offset="0.5"/>
-		<GradientStop Color="#181E2E" Offset="1.0"/>
-	</LinearGradientBrush>
+    <!--  Botón primario: azul sólido con un degradado apenas perceptible  -->
+    <LinearGradientBrush x:Key="btn_bg_degrade" StartPoint="0%,0%" EndPoint="0%,100%">
+        <GradientStop Offset="0.0" Color="#5CB2FF" />
+        <GradientStop Offset="1.0" Color="#3D8FE8" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="btn_bg_degrade_hover" StartPoint="0%,0%" EndPoint="0%,100%">
+        <GradientStop Offset="0.0" Color="#78C4FF" />
+        <GradientStop Offset="1.0" Color="#4E9DF2" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="btn_bg_degrade_press" StartPoint="0%,0%" EndPoint="0%,100%">
+        <GradientStop Offset="0.0" Color="#3B86D6" />
+        <GradientStop Offset="1.0" Color="#2F71BC" />
+    </LinearGradientBrush>
 
-	<LinearGradientBrush x:Key="Border_bg_degrade" StartPoint="0,0" EndPoint="0%,100%">
-		<GradientStop Color="#0C0F16" Offset="0.0"/>
-		<GradientStop Color="#0B0E14" Offset="1.0"/>
-	</LinearGradientBrush>
-	
-	<LinearGradientBrush x:Key="Border_bg_normalize" StartPoint="0,0" EndPoint="0%,100%">
-		<GradientStop Color="#1D2130" Offset="0.0"/>
-		<GradientStop Color="#141721" Offset="1.0"/>
-	</LinearGradientBrush>
-	
-	<!--<LinearGradientBrush x:Key="Border_bg_degrade2" StartPoint="0,0" EndPoint="0%,100%">
-		<GradientStop Color="#0B0E14" Offset="0.0"/>
-		<GradientStop Color="#13151E" Offset="1.0"/>
-	</LinearGradientBrush>-->
-	
-	<LinearGradientBrush x:Key="btn_bg_degrade" StartPoint="0,0" EndPoint="100%,0%">
-		<GradientStop Color="#4781E5" Offset="0.0"/>
-		<GradientStop Color="#4781E5" Offset="1.0"/>
-	</LinearGradientBrush>
-	
-	<!-- Main button-->
-	<LinearGradientBrush x:Key="ButtonNeonBorder" StartPoint="0,0" EndPoint="100%,0%">
-		<GradientStop Color="#4B8BE8" Offset="0.0"/>
-		<GradientStop Color="#00E5FF" Offset="1.0"/>
-	</LinearGradientBrush>
+    <!--  Alias heredados: se mantienen para no romper referencias antiguas  -->
+    <LinearGradientBrush x:Key="ButtonNeonBorder" StartPoint="0%,0%" EndPoint="100%,0%">
+        <GradientStop Offset="0.0" Color="#5CB2FF" />
+        <GradientStop Offset="1.0" Color="#45C8F5" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="ButtonNeonForegroundHover" StartPoint="0%,0%" EndPoint="100%,0%">
+        <GradientStop Offset="0.0" Color="#FFFFFF" />
+        <GradientStop Offset="1.0" Color="#E3F2FF" />
+    </LinearGradientBrush>
+    <Color x:Key="ButtonNeonBackground">#1A2A3B</Color>
+    <Color x:Key="ButtonNeonHoverBackground">#21384F</Color>
+    <Color x:Key="ButtonNeonPressedBackground">#16283A</Color>
+    <Color x:Key="ButtonNeonForegroundPressed">#4FA8FF</Color>
 
-	<LinearGradientBrush x:Key="ButtonNeonForegroundHover" StartPoint="0,0" EndPoint="100%,0%">
-		<GradientStop Color="#4A87F0" Offset="0.0"/>
-		<GradientStop Color="#0AE1FF" Offset="1.0"/>
-	</LinearGradientBrush>
-	<Color x:Key="ButtonNeonBackground">#1D2133</Color>
-	<Color x:Key="ButtonNeonHoverBackground">#252A42</Color>
-	<Color x:Key="ButtonNeonPressedBackground">#0F1017</Color>
-	<Color x:Key="ButtonNeonForegroundPressed">#4781E5</Color>
-	<!-- =========================================================================
-		 DESIGN TOKENS
-		 ========================================================================= -->
-	<!--  Radii  -->
-	<CornerRadius x:Key="RadiusXS">4</CornerRadius>
-	<CornerRadius x:Key="RadiusSM">6</CornerRadius>
-	<CornerRadius x:Key="RadiusMD">8</CornerRadius>
-	<CornerRadius x:Key="RadiusLG">12</CornerRadius>
-	<CornerRadius x:Key="RadiusXL">16</CornerRadius>
-	<CornerRadius x:Key="RadiusPill">999</CornerRadius>
+    <!--  Fondo de la ficha de normalización (antes inexistente)  -->
+    <LinearGradientBrush x:Key="Border_bg_nornalize" StartPoint="0%,0%" EndPoint="0%,100%">
+        <GradientStop Offset="0.0" Color="#00000000" />
+        <GradientStop Offset="1.0" Color="#00000000" />
+    </LinearGradientBrush>
 
-	<!--  Spacing  -->
-	<x:Double x:Key="SpaceXS">4</x:Double>
-	<x:Double x:Key="SpaceSM">8</x:Double>
-	<x:Double x:Key="SpaceMD">12</x:Double>
-	<x:Double x:Key="SpaceLG">16</x:Double>
-	<x:Double x:Key="SpaceXL">24</x:Double>
+    <!--
+        =========================================================================
+        DESIGN TOKENS
+        =========================================================================
+    -->
+    <!--  Radios  -->
+    <CornerRadius x:Key="RadiusXS">4</CornerRadius>
+    <CornerRadius x:Key="RadiusSM">6</CornerRadius>
+    <CornerRadius x:Key="RadiusMD">8</CornerRadius>
+    <CornerRadius x:Key="RadiusLG">12</CornerRadius>
+    <CornerRadius x:Key="RadiusXL">16</CornerRadius>
+    <CornerRadius x:Key="RadiusPill">999</CornerRadius>
 
-	<!--  Tamaños de control  -->
-	<x:Double x:Key="ControlHeightSM">32</x:Double>
-	<x:Double x:Key="ControlHeightMD">40</x:Double>
-	<x:Double x:Key="ControlHeightLG">48</x:Double>
+    <!--  Spacing  -->
+    <x:Double x:Key="SpaceXS">4</x:Double>
+    <x:Double x:Key="SpaceSM">8</x:Double>
+    <x:Double x:Key="SpaceMD">12</x:Double>
+    <x:Double x:Key="SpaceLG">16</x:Double>
+    <x:Double x:Key="SpaceXL">24</x:Double>
 
-	<!--  Tipografía  -->
-	<x:Double x:Key="FontSizeTiny">9</x:Double>
-	<x:Double x:Key="FontSizeMicro">9.5</x:Double>
-	<x:Double x:Key="FontSizeXS">10</x:Double>
-	<x:Double x:Key="FontSizeSmall">10.5</x:Double>
-	<x:Double x:Key="FontSizeSM">11</x:Double>
-	<x:Double x:Key="FontSizeMedium">11.5</x:Double>
-	<x:Double x:Key="FontSizeMD">12</x:Double>
-	<x:Double x:Key="FontSizeLarge">12.5</x:Double>
-	<x:Double x:Key="FontSizeLG">13</x:Double>
-	<x:Double x:Key="FontSizeBase">14</x:Double>
-	<x:Double x:Key="FontSizeXL">15</x:Double>
-	<x:Double x:Key="FontSizeDisplay">18</x:Double>
-	<x:Double x:Key="FontSizeMeter">30</x:Double>
-	<x:Double x:Key="FontSizeHero">32</x:Double>
-	<FontFamily x:Key="FontMono">Consolas, Menlo, Courier New, monospace</FontFamily>
+    <!--  Tamaños de control  -->
+    <x:Double x:Key="ControlHeightSM">32</x:Double>
+    <x:Double x:Key="ControlHeightMD">40</x:Double>
+    <x:Double x:Key="ControlHeightLG">48</x:Double>
 
-	<!--  Superficies y bordes reutilizables (reemplazan hex hardcodeados)  -->
-	<Color x:Key="BgOverlay">#0D1015</Color>
-	<SolidColorBrush x:Key="BrushBgOverlay" Color="{StaticResource BgOverlay}" />
-	<Color x:Key="BorderAccent">#243C58</Color>
-	<SolidColorBrush x:Key="BrushBorderAccent" Color="{StaticResource BorderAccent}" />
-	<Color x:Key="BgButtonHover">#313E53</Color>
-	<SolidColorBrush x:Key="BrushBgButtonHover" Color="{StaticResource BgButtonHover}" />
+    <!--  Tipografía  -->
+    <FontFamily x:Key="FontUI">Inter, Segoe UI, sans-serif</FontFamily>
+    <x:Double x:Key="FontSizeTiny">9</x:Double>
+    <x:Double x:Key="FontSizeMicro">9.5</x:Double>
+    <x:Double x:Key="FontSizeXS">10</x:Double>
+    <x:Double x:Key="FontSizeSmall">10.5</x:Double>
+    <x:Double x:Key="FontSizeSM">11</x:Double>
+    <x:Double x:Key="FontSizeMedium">11.5</x:Double>
+    <x:Double x:Key="FontSizeMD">12</x:Double>
+    <x:Double x:Key="FontSizeLarge">12.5</x:Double>
+    <x:Double x:Key="FontSizeLG">13</x:Double>
+    <x:Double x:Key="FontSizeBase">14</x:Double>
+    <x:Double x:Key="FontSizeXL">15</x:Double>
+    <x:Double x:Key="FontSizeDisplay">18</x:Double>
+    <x:Double x:Key="FontSizeMeter">30</x:Double>
+    <x:Double x:Key="FontSizeHero">32</x:Double>
+    <FontFamily x:Key="FontMono">Cascadia Mono, Consolas, Menlo, Courier New, monospace</FontFamily>
 
-	</ResourceDictionary>
+</ResourceDictionary>

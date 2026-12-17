@@ -1,4 +1,5 @@
 using Avalonia.Controls;
+using Avalonia.Input;
 using Avalonia.Interactivity;
 using ElysiumAudio.Localization;
 using System;
@@ -13,6 +14,7 @@ namespace ElysiumAudio.Views
         {
             InitializeComponent();
             RefreshTitle();
+            KeyDown += OnKeyDown;
             LocalizationManager.Instance.LanguageChanged += OnLanguageChanged;
             Closed += (_, _) => LocalizationManager.Instance.LanguageChanged -= OnLanguageChanged;
         }
@@ -21,6 +23,16 @@ namespace ElysiumAudio.Views
         private void RefreshTitle() => Title = LocalizationManager.Instance.Get("ConfirmExitTitle");
 
         private void OnLanguageChanged(object? sender, EventArgs e) => RefreshTitle();
+
+        // Escape equivale a la opción segura: seguir procesando.
+        private void OnKeyDown(object? sender, KeyEventArgs e)
+        {
+            if (e.Key == Key.Escape)
+            {
+                e.Handled = true;
+                Close(false);
+            }
+        }
 
         private void OnContinueClick(object? sender, RoutedEventArgs e) => Close(false);
 

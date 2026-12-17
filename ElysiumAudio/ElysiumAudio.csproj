@@ -24,7 +24,7 @@
       <_PdbToStrip Include="$(PublishDir)**\*.pdb" />
     </ItemGroup>
     <Delete Files="@(_PdbToStrip)" />
-    <Message Importance="high" Text="StripPublishDebugSymbols: eliminados @(_PdbToStrip->Count()) .pdb" />
+    <Message Importance="high" Text="StripPublishDebugSymbols: eliminados @(_PdbToStrip-&gt;Count()) .pdb" />
   </Target>
 
   <!-- Información del producto: la lee Services.AppInfo para el modal de Ajustes. -->
@@ -35,7 +35,7 @@
     <FileVersion>1.0.0.0</FileVersion>
     <Company>Simplan</Company>
     <Authors>Juan Esteban V.</Authors>
-    <Copyright>Copyright © 2026 Simplan</Copyright>
+    <Copyright>© 2026 Elysium Audio</Copyright>
     <StartupObject>ElysiumAudio.Program</StartupObject>
     <AssemblyTitle></AssemblyTitle>
     <AssemblyName></AssemblyName>
@@ -77,5 +77,11 @@
 
   <ItemGroup>
     <None Remove="Assets\icon.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="Views\AboutWindow.axaml.cs">
+      <DependentUpon>AboutWindow.axaml</DependentUpon>
+    </Compile>
   </ItemGroup>
 </Project>

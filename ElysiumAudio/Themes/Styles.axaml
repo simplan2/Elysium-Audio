@@ -2,149 +2,342 @@
 
     <!--
         =====================================================================
-        ESTILOS GLOBALES DE ELYSIUM AUDIO
-        Sobrescriben partes del tema Fluent con el look dark profesional.
+        ELYSIUM AUDIO · ESTILOS GLOBALES
+        Superficie neutra, un solo acento y estados discretos. Los controles
+        se apoyan en el tema Fluent pero adoptan la métrica de la app.
         =====================================================================
     -->
 
+    <Style Selector="Window">
+        <Setter Property="Background" Value="{StaticResource BrushBgBase}" />
+        <Setter Property="FontFamily" Value="{StaticResource FontUI}" />
+    </Style>
+
     <!--  ============================= BUTTON =============================  -->
     <Style Selector="Button">
-        <Setter Property="Background" Value="{StaticResource BrushBgElevated}" />
+        <Setter Property="Background" Value="{StaticResource BrushBgButton}" />
         <Setter Property="BorderBrush" Value="{StaticResource BrushBorderDefault}" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="Foreground" Value="{StaticResource BrushTextPrimary}" />
         <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="FontSize" Value="{StaticResource FontSizeLarge}" />
         <Setter Property="FontWeight" Value="SemiBold" />
-        <Setter Property="Padding" Value="16,9" />
+        <Setter Property="Padding" Value="14,8" />
         <Setter Property="Transitions">
             <Transitions>
-                <BrushTransition Property="Background" Duration="0:0:0.15" />
-                <BrushTransition Property="BorderBrush" Duration="0:0:0.15" />
+                <BrushTransition Property="Background" Duration="0:0:0.12" />
+                <BrushTransition Property="BorderBrush" Duration="0:0:0.12" />
             </Transitions>
         </Setter>
     </Style>
 
     <Style Selector="Button:pointerover /template/ ContentPresenter#PART_ContentPresenter">
-        <Setter Property="Background" Value="{StaticResource BrushBgPanel}" />
+        <Setter Property="Background" Value="{StaticResource BrushBgButtonHover}" />
         <Setter Property="BorderBrush" Value="{StaticResource BrushBorderStrong}" />
     </Style>
 
     <Style Selector="Button:pressed /template/ ContentPresenter#PART_ContentPresenter">
-        <Setter Property="Background" Value="{StaticResource BrushBorderDefault}" />
+        <Setter Property="Background" Value="{StaticResource BrushBgInput}" />
     </Style>
 
     <Style Selector="Button:disabled">
-        <Setter Property="Opacity" Value="0.45" />
+        <Setter Property="Opacity" Value="0.4" />
     </Style>
 
-    <!--  Variantes de botones: primario y fantasma  -->
+    <!--  Botón primario: acción principal de la app  -->
+    <Style Selector="Button.main">
+        <Setter Property="Background" Value="{StaticResource btn_bg_degrade}" />
+        <Setter Property="BorderBrush" Value="#3D7FBE" />
+        <Setter Property="Foreground" Value="{StaticResource BrushTextOnAccent}" />
+        <Setter Property="FontSize" Value="{StaticResource FontSizeLG}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="CornerRadius" Value="10" />
+        <Setter Property="Padding" Value="24,11" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Transitions">
+            <Transitions>
+                <BrushTransition Property="Background" Duration="0:0:0.12" />
+                <BrushTransition Property="BorderBrush" Duration="0:0:0.12" />
+            </Transitions>
+        </Setter>
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border
+                    Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="1"
+                    BoxShadow="0 6 18 0 #59000000"
+                    ClipToBounds="True"
+                    CornerRadius="{TemplateBinding CornerRadius}">
+                    <ContentPresenter
+                        Margin="{TemplateBinding Padding}"
+                        HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                        VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                        Content="{TemplateBinding Content}"
+                        ContentTemplate="{TemplateBinding ContentTemplate}"
+                        Foreground="{TemplateBinding Foreground}" />
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+
+    <Style Selector="Button.main:pointerover">
+        <Setter Property="Background" Value="{StaticResource btn_bg_degrade_hover}" />
+        <Setter Property="BorderBrush" Value="#4E93D6" />
+    </Style>
+
+    <Style Selector="Button.main:pressed">
+        <Setter Property="Background" Value="{StaticResource btn_bg_degrade_press}" />
+        <Setter Property="BorderBrush" Value="#2E6BA8" />
+        <Setter Property="RenderTransform" Value="Scale(0.99)" />
+    </Style>
+
+    <Style Selector="Button.main:disabled">
+        <Setter Property="Opacity" Value="0.55" />
+    </Style>
+
+    <!--  Alias heredado  -->
     <Style Selector="Button.main2">
         <Setter Property="Background" Value="{StaticResource btn_bg_degrade}" />
-        <Setter Property="BorderBrush" Value="{StaticResource BrushBgInput}" />
+        <Setter Property="BorderBrush" Value="#3D7FBE" />
         <Setter Property="Foreground" Value="{StaticResource BrushTextOnAccent}" />
     </Style>
-    <!--<Style Selector="Button.main /template/ ContentPresenter#PART_ContentPresenter">
-        <Setter Property="Background" Value="{StaticResource BrushAccent}" />
-        <Setter Property="BorderBrush" Value="{StaticResource BrushBorderAccent}" />
-    </Style>-->
     <Style Selector="Button.main2:pointerover /template/ ContentPresenter#PART_ContentPresenter">
-        <Setter Property="Background" Value="{StaticResource BrushAccentHover}" />
-        <Setter Property="BorderBrush" Value="{StaticResource BrushBorderAccent}" />
+        <Setter Property="Background" Value="{StaticResource btn_bg_degrade_hover}" />
+        <Setter Property="BorderBrush" Value="#4E93D6" />
     </Style>
     <Style Selector="Button.main2:pressed /template/ ContentPresenter#PART_ContentPresenter">
-        <Setter Property="Background" Value="{StaticResource BrushAccentPress}" />
-        <Setter Property="BorderBrush" Value="{StaticResource BrushBorderAccent}" />
+        <Setter Property="Background" Value="{StaticResource btn_bg_degrade_press}" />
+        <Setter Property="BorderBrush" Value="#2E6BA8" />
+    </Style>
+
+    <!--  Acción destructiva: cancelar un lote / salir con trabajo en curso  -->
+    <Style Selector="Button.danger">
+        <Setter Property="Background" Value="#1E1416" />
+        <Setter Property="BorderBrush" Value="#5A3033" />
+        <Setter Property="Foreground" Value="{StaticResource BrushError}" />
+    </Style>
+    <Style Selector="Button.danger:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="#2A191C" />
+        <Setter Property="BorderBrush" Value="{StaticResource BrushError}" />
+    </Style>
+    <Style Selector="Button.danger:pressed /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="#381E22" />
+        <Setter Property="BorderBrush" Value="{StaticResource BrushError}" />
     </Style>
 
     <Style Selector="Button.ghost">
         <Setter Property="Background" Value="Transparent" />
-        <Setter Property="BorderBrush" Value="{StaticResource BrushBorderDefault}" />
+        <Setter Property="BorderBrush" Value="{StaticResource BrushBorderSubtle}" />
         <Setter Property="Padding" Value="14,8" />
     </Style>
+    <Style Selector="Button.ghost:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{StaticResource BrushBgButtonHover}" />
+        <Setter Property="BorderBrush" Value="{StaticResource BrushBorderDefault}" />
+    </Style>
 
-    <!--  ============================= Button Neon =============================  -->
-	<Style Selector="Button.main">
-		<!-- Usamos tu color de fondo base para botones -->
-		<Setter Property="Background" Value="{StaticResource ButtonNeonBackground}"/>
-		<Setter Property="Foreground" Value="{StaticResource ButtonNeonBorder}"/>
-		<Setter Property="FontSize" Value="13" />
-		<Setter Property="HorizontalContentAlignment" Value="Center"/>
-		<Setter Property="VerticalContentAlignment" Value="Center"/>
-		<Setter Property="CornerRadius" Value="10"/>
-		<Setter Property="Padding" Value="24,12"/>
-		<Setter Property="Focusable" Value="False"/>
-		<Setter Property="Template">
-			<ControlTemplate>
-				<!-- 1. Marco exterior con tu borde por defecto -->
-				<Border Background="{TemplateBinding Background}"
-						BorderBrush="{StaticResource BorderDefault}"
-						BorderThickness="1"
-						CornerRadius="{TemplateBinding CornerRadius}">
-
-					<Panel>
-						<!-- 2. Resplandor central adaptado con tu color AccentPrimary (#1BA6FA) -->
-						<Border CornerRadius="{TemplateBinding CornerRadius}" Margin="1">
-							<Border.Background>
-								<RadialGradientBrush Center="50%,50%" RadiusX="0.9" RadiusY="0.9">
-									<!-- Nota: Usamos variaciones de opacidad sobre tu AccentPrimary -->
-									<GradientStop Color="#331BA6FA" Offset="0.0"/>
-									<GradientStop Color="#0A1BA6FA" Offset="0.6"/>
-									<GradientStop Color="#001BA6FA" Offset="1.0"/>
-								</RadialGradientBrush>
-							</Border.Background>
-						</Border>
-
-						<!-- 3. Borde interior brillante usando tu AccentPrimary -->
-						<Border Margin="3"
-								BorderBrush="{StaticResource ButtonNeonBorder}"
-								Background="Transparent"
-								BorderThickness="1.5"
-								CornerRadius="7"/>
-
-						<!-- 4. Contenido del botón limpio y transparente -->
-						<ContentPresenter Background="Transparent"
-										  BorderBrush="Transparent"
-										  IsHitTestVisible="False"
-										  Content="{TemplateBinding Content}"
-										  ContentTemplate="{TemplateBinding ContentTemplate}"
-										  Foreground="{TemplateBinding Foreground}"
-										  HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-										  VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
-										  Margin="{TemplateBinding Padding}"/>
-					</Panel>
-				</Border>
-			</ControlTemplate>
-		</Setter>
-	</Style>
-
-	<!-- Estados Interactivos vinculados a tus superficies y acentos de hover/press -->
-	<Style Selector="Button.main:pointerover">
-		<Setter Property="Background" Value="{StaticResource ButtonNeonHoverBackground}"/>
-		<Setter Property="Foreground" Value="{StaticResource ButtonNeonForegroundHover}"/>
-	</Style>
-
-	<Style Selector="Button.main:pressed">
-		<Setter Property="Background" Value="{StaticResource ButtonNeonPressedBackground}"/>
-		<Setter Property="Foreground" Value="{StaticResource AccentPrimary}"/>
-		<Setter Property="RenderTransform" Value="Scale(0.98)"/>
-	</Style>
-
-    <!--  ============================= SPLIT =============================  -->
-
-    <Style Selector="SplitButton.queue">
-        <Setter Property="Background" Value="{StaticResource BrushBgPanel}" />
+    <Style Selector="Button.ghostNoZoom">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderBrush" Value="{StaticResource BrushBorderDefault}" />
+        <Setter Property="Transitions" Value="{x:Null}" />
+    </Style>
+    <Style Selector="Button.ghostNoZoom:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{StaticResource BrushBgButtonHover}" />
         <Setter Property="BorderBrush" Value="{StaticResource BrushBorderStrong}" />
+    </Style>
+
+    <!--  Selector segmentado (Analizar / Normalizar, idioma)  -->
+    <Style Selector="Button.segment">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderBrush" Value="Transparent" />
         <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="CornerRadius" Value="8" />
-        <Setter Property="Foreground" Value="{StaticResource TextAccentSecondary}" />
-        <Setter Property="FontSize" Value="{StaticResource FontSizeMedium}" />
+        <Setter Property="Foreground" Value="{StaticResource BrushTextMuted}" />
         <Setter Property="FontWeight" Value="SemiBold" />
-        <Setter Property="MinHeight" Value="30" />
-        <Setter Property="Padding" Value="14,8,12,8" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="CornerRadius" Value="22" />
+        <Setter Property="Padding" Value="14,8" />
+    </Style>
+    <Style Selector="Button.segment:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{StaticResource BrushBgElevated}" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+    </Style>
+    <!--
+        Estado activo del selector: mismo azul del botón principal pero en
+        versión tenue (tinte de superficie + texto de acento), para que el
+        control y la acción principal se lean como un único sistema.
+    -->
+    <Style Selector="Button.segment.active">
+        <Setter Property="Background" Value="{StaticResource BrushAccentDim}" />
+        <Setter Property="BorderBrush" Value="{StaticResource BrushBorderAccent}" />
+        <Setter Property="Foreground" Value="{StaticResource BrushAccent}" />
+    </Style>
+    <Style Selector="Button.segment.active /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{StaticResource BrushAccentDim}" />
+        <Setter Property="BorderBrush" Value="{StaticResource BrushBorderAccent}" />
+    </Style>
+    <Style Selector="Button.segment.active:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="#223850" />
+        <Setter Property="BorderBrush" Value="{StaticResource BrushBorderAccent}" />
+    </Style>
+    <Style Selector="Button.segment.active TextBlock">
+        <Setter Property="Foreground" Value="{StaticResource BrushAccent}" />
+    </Style>
+
+    <!--
+        Control de modo (Analizar / Normalizar): NO es un badge, es un
+        selector de instrumento. El track va hundido y el segmento activo es
+        una superficie grafito elevada; el acento solo aparece en el icono.
+    -->
+    <Style Selector="Button.mode">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Foreground" Value="{StaticResource BrushTextSecondary}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="VerticalAlignment" Value="Stretch" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="CornerRadius" Value="7" />
+        <Setter Property="Padding" Value="12,4" />
         <Setter Property="Transitions">
             <Transitions>
-                <BrushTransition Property="Background" Duration="0:0:0.15" />
-                <BrushTransition Property="BorderBrush" Duration="0:0:0.15" />
+                <BrushTransition Property="Background" Duration="0:0:0.13" />
+                <BrushTransition Property="BorderBrush" Duration="0:0:0.13" />
+                <BrushTransition Property="Foreground" Duration="0:0:0.13" />
+            </Transitions>
+        </Setter>
+    </Style>
+
+    <Style Selector="Button.mode:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="#14181D" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+    </Style>
+
+    <Style Selector="Button.mode:pressed /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="#101317" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+    </Style>
+
+    <Style Selector="Button.mode.active">
+        <Setter Property="Background" Value="{StaticResource segment_bg_degrade}" />
+        <Setter Property="BorderBrush" Value="#343C43" />
+        <Setter Property="Foreground" Value="{StaticResource BrushTextPrimary}" />
+    </Style>
+
+    <Style Selector="Button.mode.active /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{StaticResource segment_bg_degrade}" />
+        <Setter Property="BorderBrush" Value="#27313A" />
+    </Style>
+
+    <Style Selector="Button.mode.active:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{StaticResource segment_bg_degrade}" />
+        <Setter Property="BorderBrush" Value="#3C434D" />
+    </Style>
+
+    <Style Selector="Button.mode.active:pressed /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{StaticResource segment_bg_degrade}" />
+        <Setter Property="BorderBrush" Value="#343C43" />
+    </Style>
+
+    <Style Selector="Button.mode.active TextBlock">
+        <Setter Property="Foreground" Value="{StaticResource BrushTextPrimary}" />
+    </Style>
+
+    <!--
+        Botón de diálogo: acciones neutras de cierre o confirmación secundaria.
+        Nunca usa relleno de acento, para no competir con la acción principal.
+    -->
+    <Style Selector="Button.dialog">
+        <Setter Property="Background" Value="{StaticResource BrushBgButton}" />
+        <Setter Property="BorderBrush" Value="{StaticResource BrushBorderStrong}" />
+        <Setter Property="Foreground" Value="{StaticResource BrushTextPrimary}" />
+        <Setter Property="FontSize" Value="{StaticResource FontSizeMedium}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Padding" Value="18,8" />
+        <Setter Property="MinWidth" Value="120" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="CornerRadius" Value="8" />
+    </Style>
+    <Style Selector="Button.dialog:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{StaticResource BrushBgButtonHover}" />
+        <Setter Property="BorderBrush" Value="{StaticResource BrushAccent}" />
+    </Style>
+
+    <!--
+        Botón de campo: acción compacta junto a un input (por ejemplo
+        "Elegir carpeta…"). Superficie de botón real, no un segundo campo.
+    -->
+    <Style Selector="Button.field">
+        <Setter Property="Background" Value="{StaticResource BrushBgElevated}" />
+        <Setter Property="BorderBrush" Value="{StaticResource BrushBorderStrong}" />
+        <Setter Property="Foreground" Value="{StaticResource BrushTextPrimary}" />
+        <Setter Property="FontSize" Value="{StaticResource FontSizeSmall}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Padding" Value="14,8" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="CornerRadius" Value="8" />
+    </Style>
+    <Style Selector="Button.field:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{StaticResource BrushBgButtonHover}" />
+        <Setter Property="BorderBrush" Value="{StaticResource BrushBorderStrong}" />
+    </Style>
+
+    <!--  Botones stepper estilo plugin  -->
+    <Style Selector="Button.step">
+        <Setter Property="Width" Value="30" />
+        <Setter Property="Height" Value="38" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Background" Value="{StaticResource BrushBgButton}" />
+        <Setter Property="BorderBrush" Value="{StaticResource BrushBorderDefault}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="FontSize" Value="{StaticResource FontSizeXL}" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="Foreground" Value="{StaticResource BrushTextSecondary}" />
+    </Style>
+    <Style Selector="Button.step:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{StaticResource BrushBgButtonHover}" />
+        <Setter Property="BorderBrush" Value="{StaticResource BrushBorderStrong}" />
+    </Style>
+    <Style Selector="Button.step:pressed /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{StaticResource BrushAccentDim}" />
+    </Style>
+    <Style Selector="Button.step.big">
+        <Setter Property="Width" Value="40" />
+        <Setter Property="Height" Value="40" />
+        <Setter Property="CornerRadius" Value="20" />
+        <Setter Property="FontSize" Value="{StaticResource FontSizeDisplay}" />
+    </Style>
+
+    <!--
+        SplitButton "Agregar": acción de entrada, no la acción final. Se trata
+        como botón secundario (superficie neutra + borde) para que el único
+        relleno sólido de la pantalla sea el botón de ejecutar el batch.
+    -->
+    <Style Selector="SplitButton.queue">
+        <Setter Property="Background" Value="{StaticResource BrushBgButton}" />
+        <Setter Property="BorderBrush" Value="{StaticResource BrushBorderDefault}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="Foreground" Value="{StaticResource BrushTextPrimary}" />
+        <Setter Property="FontSize" Value="{StaticResource FontSizeMedium}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="MinHeight" Value="34" />
+        <Setter Property="Padding" Value="13,7,10,7" />
+        <Setter Property="Transitions">
+            <Transitions>
+                <BrushTransition Property="Background" Duration="0:0:0.12" />
+                <BrushTransition Property="BorderBrush" Duration="0:0:0.12" />
             </Transitions>
         </Setter>
         <Setter Property="Template">
@@ -154,6 +347,7 @@
                     Background="{TemplateBinding Background}"
                     BorderBrush="{TemplateBinding BorderBrush}"
                     BorderThickness="{TemplateBinding BorderThickness}"
+                    ClipToBounds="True"
                     CornerRadius="{TemplateBinding CornerRadius}">
                     <Grid ColumnDefinitions="*,Auto,Auto">
 
@@ -165,6 +359,7 @@
                             VerticalContentAlignment="Center"
                             Background="Transparent"
                             BorderThickness="0"
+                            Classes="splitInner"
                             CornerRadius="8,0,0,8"
                             FontSize="{TemplateBinding FontSize}"
                             FontWeight="{TemplateBinding FontWeight}"
@@ -175,13 +370,13 @@
                                 ContentTemplate="{TemplateBinding ContentTemplate}" />
                         </Button>
 
-                        <!--  Separador vertical, con la misma métrica de la familia.  -->
+                        <!--  Separador vertical  -->
                         <Border
                             Name="SeparatorBorder"
                             Grid.Column="1"
-                            Width="0.8"
-                            Margin="0,5"
-                            Background="Transparent" />
+                            Width="1"
+                            Margin="0,6"
+                            Background="#26FFFFFF" />
 
                         <!--  Mitad del desplegable: abre el Flyout.  -->
                         <Button
@@ -194,6 +389,7 @@
                             VerticalContentAlignment="Stretch"
                             Background="Transparent"
                             BorderThickness="0"
+                            Classes="splitInner arrow"
                             CornerRadius="0,8,8,0"
                             FontSize="{TemplateBinding FontSize}"
                             Foreground="{TemplateBinding Foreground}">
@@ -217,25 +413,68 @@
         </Setter>
     </Style>
 
-    <!--  Estilo global para los menús desplegables de las colas  -->
-    <Style Selector="MenuFlyoutPresenter.queue-flyout">
-        <Setter Property="Background" Value="{StaticResource BrushBgOverlay}" />
+    <Style Selector="SplitButton.queue:pointerover">
+        <Setter Property="Background" Value="{StaticResource BrushBgButtonHover}" />
+        <Setter Property="BorderBrush" Value="{StaticResource BrushBorderStrong}" />
+    </Style>
+
+    <Style Selector="SplitButton.queue:pressed">
+        <Setter Property="Background" Value="{StaticResource BrushAccentDim}" />
+        <Setter Property="BorderBrush" Value="{StaticResource BrushBorderAccent}" />
+    </Style>
+
+    <!--  Mitades internas del SplitButton: realce sutil sobre la superficie  -->
+    <Style Selector="Button.splitInner:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="#12FFFFFF" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+    </Style>
+    <Style Selector="Button.splitInner.arrow:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="#1FFFFFFF" />
+    </Style>
+    <Style Selector="Button.splitInner:pressed /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="#33000000" />
+    </Style>
+
+    <Style Selector="SplitButton.queue:focus-visible /template/ Border#PART_RootBorder">
+        <Setter Property="BorderBrush" Value="{StaticResource BrushAccent}" />
+    </Style>
+
+    <!--  ============================= MENÚS =============================  -->
+    <Style Selector="MenuFlyoutPresenter">
+        <Setter Property="Background" Value="{StaticResource BrushBgPopup}" />
         <Setter Property="BorderBrush" Value="{StaticResource BrushBorderSubtle}" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="CornerRadius" Value="8" />
-        <Setter Property="Padding" Value="6" />
+        <Setter Property="Padding" Value="5" />
     </Style>
 
-    <!--  Estilo opcional para los elementos individuales (MenuItems) dentro del menú  -->
+    <Style Selector="MenuItem">
+        <Setter Property="CornerRadius" Value="6" />
+        <Setter Property="FontSize" Value="{StaticResource FontSizeLarge}" />
+        <Setter Property="Foreground" Value="{StaticResource BrushTextSecondary}" />
+        <Setter Property="Padding" Value="10,7" />
+    </Style>
+    <Style Selector="MenuItem:pointerover /template/ Border#PART_LayoutRoot">
+        <Setter Property="Background" Value="{StaticResource BrushBgElevated}" />
+    </Style>
+
+    <!--  Estilo de los menús desplegables de la cola  -->
+    <Style Selector="MenuFlyoutPresenter.queue-flyout">
+        <Setter Property="Background" Value="{StaticResource BrushBgPopup}" />
+        <Setter Property="BorderBrush" Value="{StaticResource BrushBorderSubtle}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="Padding" Value="5" />
+    </Style>
+
     <Style Selector="MenuFlyoutPresenter.queue-flyout MenuItem">
         <Setter Property="CornerRadius" Value="0" />
-        <Setter Property="Height" Value="38" />
-        <Setter Property="Margin" Value="0,2" />
+        <Setter Property="Height" Value="36" />
+        <Setter Property="Margin" Value="0,1" />
         <Setter Property="FontSize" Value="{StaticResource FontSizeLarge}" />
-        <Setter Property="Foreground" Value="{StaticResource BrushTextPrimary}" />
-        <Setter Property="Padding" Value="20,8" />
+        <Setter Property="Foreground" Value="{StaticResource BrushTextSecondary}" />
+        <Setter Property="Padding" Value="10,7" />
     </Style>
-
 
     <Style Selector="MenuFlyoutPresenter.queue-flyout MenuItem:pointerover /template/ Border#PART_LayoutRoot">
         <Setter Property="Background" Value="{StaticResource BrushBgElevated}" />
@@ -247,104 +486,27 @@
         <Setter Property="Background" Value="{StaticResource BrushAccentDim}" />
     </Style>
 
-
-    <!--
-        Estados: se cambian las propiedades del propio SplitButton y el
-        TemplateBinding las propaga al Border raíz, que ya tiene la transición.
-    -->
-    <Style Selector="SplitButton.queue:pointerover">
-        <Setter Property="Background" Value="{StaticResource BrushBgElevated}" />
-        <Setter Property="BorderBrush" Value="{StaticResource BrushBorderStrong}" />
-        <Setter Property="Foreground" Value="{StaticResource TextAccentSecondary}" />
+    <Style Selector="Separator">
+        <Setter Property="Background" Value="{StaticResource BrushBorderSubtle}" />
     </Style>
 
-    <Style Selector="SplitButton.queue:pressed">
-        <Setter Property="Background" Value="{StaticResource BrushBgPanel}" />
-        <Setter Property="BorderBrush" Value="{StaticResource BrushBorderStrong}" />
-    </Style>
-
-    <!--  Al enfocar la mitad secundaria se resalta el borde del control completo.  -->
-    <Style Selector="SplitButton.queue:focus-visible /template/ Border#PART_RootBorder">
-        <Setter Property="BorderBrush" Value="{StaticResource BrushAccent}" />
-        <Setter Property="BorderThickness" Value="1.5" />
-    </Style>
-
-
-    <Style Selector="Button.ghostNoZoom">
-        <Setter Property="Background" Value="Transparent" />
-        <Setter Property="BorderBrush" Value="{StaticResource BrushBorderDefault}" />
-        <Setter Property="Transitions" Value="{x:Null}" />
-    </Style>
-
-    <Style Selector="Button.ghostNoZoom:pointerover /template/ ContentPresenter#PART_ContentPresenter">
-        <Setter Property="Background" Value="{StaticResource BrushBgElevated}" />
-        <Setter Property="BorderBrush" Value="{StaticResource BrushBorderStrong}" />
-    </Style>
-
-
-    <Style Selector="Button.ghost:pointerover /template/ ContentPresenter#PART_ContentPresenter">
-        <Setter Property="Background" Value="{StaticResource BrushBgPanelAlt}" />
-        <Setter Property="BorderBrush" Value="{StaticResource BrushBorderStrong}" />
-    </Style>
-
-    <!--  Selector segmentado de propósito (Normalize / Analyze)  -->
-    <Style Selector="Button.segment">
-        <Setter Property="Background" Value="Transparent" />
-        <Setter Property="BorderBrush" Value="Transparent" />
-        <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="Foreground" Value="{StaticResource BrushTextMuted}" />
-        <Setter Property="HorizontalAlignment" Value="Stretch" />
-        <Setter Property="HorizontalContentAlignment" Value="Center" />
-        <Setter Property="VerticalContentAlignment" Value="Center" />
-        <Setter Property="CornerRadius" Value="22" />
-        <Setter Property="Padding" Value="14,9" />
-    </Style>
-    <Style Selector="Button.segment:pointerover /template/ ContentPresenter#PART_ContentPresenter">
-        <Setter Property="Background" Value="{StaticResource BrushBgPanelAlt}" />
-        <Setter Property="BorderBrush" Value="Transparent" />
-    </Style>
-    <Style Selector="Button.segment.active">
-        <Setter Property="Background" Value="{StaticResource bg_degrade}" />
-        <Setter Property="BorderBrush" Value="{StaticResource BrushBorderAccent}" />
-        <Setter Property="Foreground" Value="{StaticResource BrushTextPrimary}" />
-    </Style>
-    <Style Selector="Button.segment.active /template/ ContentPresenter#PART_ContentPresenter">
-        <Setter Property="Background" Value="{StaticResource bg_degrade}" />
-        <Setter Property="BorderBrush" Value="{StaticResource BrushBorderAccent}" />
-    </Style>
-    <Style Selector="Button.segment.active:pointerover /template/ ContentPresenter#PART_ContentPresenter">
-        <Setter Property="Background" Value="{StaticResource bg_degrade}" />
-        <Setter Property="BorderBrush" Value="{StaticResource BrushBorderAccent}" />
-    </Style>
-
-    <!--  Botones stepper estilo plugin VST  -->
-    <Style Selector="Button.step">
-        <Setter Property="Width" Value="30" />
-        <Setter Property="Height" Value="38" />
-        <Setter Property="HorizontalAlignment" Value="Center" />
-        <Setter Property="HorizontalContentAlignment" Value="Center" />
-        <Setter Property="VerticalContentAlignment" Value="Center" />
-        <Setter Property="Padding" Value="0" />
-        <Setter Property="Background" Value="{StaticResource BrushBgButton}" />
-        <Setter Property="BorderBrush" Value="{StaticResource BrushBorderDefault}" />
+    <Style Selector="FlyoutPresenter">
+        <Setter Property="Background" Value="{StaticResource BrushBgPopup}" />
+        <Setter Property="Padding" Value="0,5" />
+        <Setter Property="Margin" Value="0,2" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="CornerRadius" Value="8" />
-        <Setter Property="FontSize" Value="{StaticResource FontSizeXL}" />
-        <Setter Property="FontWeight" Value="Bold" />
-        <Setter Property="Foreground" Value="{StaticResource BrushTextSecondary}" />
+        <Setter Property="BorderBrush" Value="{StaticResource BrushBorderSubtle}" />
     </Style>
-    <Style Selector="Button.step:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+
+    <Style Selector="ToolTip">
         <Setter Property="Background" Value="{StaticResource BrushBgElevated}" />
-        <Setter Property="BorderBrush" Value="{StaticResource BrushBorderStrong}" />
-    </Style>
-    <Style Selector="Button.step:pressed /template/ ContentPresenter#PART_ContentPresenter">
-        <Setter Property="Background" Value="{StaticResource BrushAccentDim}" />
-    </Style>
-    <Style Selector="Button.step.big">
-        <Setter Property="Width" Value="40" />
-        <Setter Property="Height" Value="40" />
-        <Setter Property="CornerRadius" Value="20" />
-        <Setter Property="FontSize" Value="{StaticResource FontSizeDisplay}" />
+        <Setter Property="BorderBrush" Value="{StaticResource BrushBorderDefault}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="6" />
+        <Setter Property="Foreground" Value="{StaticResource BrushTextSecondary}" />
+        <Setter Property="FontSize" Value="{StaticResource FontSizeMedium}" />
+        <Setter Property="Padding" Value="8,5" />
     </Style>
 
     <!--  ============================= TEXTBOX =============================  -->
@@ -354,9 +516,15 @@
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="Foreground" Value="{StaticResource BrushTextPrimary}" />
         <Setter Property="CaretBrush" Value="{StaticResource BrushAccent}" />
-        <Setter Property="CornerRadius" Value="6" />
+        <Setter Property="SelectionBrush" Value="{StaticResource BrushTextSelection}" />
+        <Setter Property="CornerRadius" Value="7" />
         <Setter Property="Padding" Value="10,6" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Transitions">
+            <Transitions>
+                <BrushTransition Property="BorderBrush" Duration="0:0:0.12" />
+            </Transitions>
+        </Setter>
     </Style>
     <Style Selector="TextBox:pointerover /template/ Border#PART_BorderElement">
         <Setter Property="BorderBrush" Value="{StaticResource BrushBorderStrong}" />
@@ -369,6 +537,7 @@
     <Style Selector="TextBox:disabled">
         <Setter Property="Opacity" Value="0.45" />
     </Style>
+
     <!--  TextBox "invisible" dentro de los paneles de parámetros  -->
     <Style Selector="TextBox.param">
         <Setter Property="Background" Value="Transparent" />
@@ -378,25 +547,203 @@
         <Setter Property="Padding" Value="1,0" />
         <Setter Property="TextAlignment" Value="Center" />
     </Style>
+    <Style Selector="TextBox.param:pointerover /template/ Border#PART_BorderElement">
+        <Setter Property="BorderBrush" Value="{StaticResource BrushBorderSubtle}" />
+    </Style>
     <Style Selector="TextBox.param:focus /template/ TextPresenter">
         <Setter Property="TextBlock.Foreground" Value="{StaticResource BrushTextPrimary}" />
     </Style>
-    <!--  ============================= SLIDER =============================  -->
 
-    <!--  Hover  -->
-    <!--<Style Selector="Slider.modern-slider:pointerover /template/ Thumb#PART_Thumb">
-        <Setter Property="Width" Value="20" />
-        <Setter Property="Height" Value="20" />
-    </Style>-->
+    <!--  ============================= COMBOBOX =============================  -->
+    <Style Selector="ComboBox">
+        <Setter Property="Background" Value="{StaticResource BrushBgInput}" />
+        <Setter Property="BorderBrush" Value="{StaticResource BrushBorderDefault}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Foreground" Value="{StaticResource BrushTextPrimary}" />
+        <Setter Property="MinHeight" Value="32" />
+        <Setter Property="CornerRadius" Value="7" />
+        <Setter Property="Padding" Value="10,4" />
+        <Setter Property="HorizontalContentAlignment" Value="Left" />
+    </Style>
+    <Style Selector="ComboBox:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="BorderBrush" Value="{StaticResource BrushBorderStrong}" />
+    </Style>
+    <Style Selector="ComboBox:focus /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="BorderBrush" Value="{StaticResource BrushAccent}" />
+    </Style>
+    <Style Selector="ComboBoxItem">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{StaticResource BrushTextPrimary}" />
+        <Setter Property="FontSize" Value="{StaticResource FontSizeLG}" />
+        <Setter Property="Padding" Value="10,6" />
+    </Style>
+    <Style Selector="ComboBoxItem:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{StaticResource BrushBgElevated}" />
+    </Style>
+    <Style Selector="ComboBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{StaticResource BrushAccentDim}" />
+    </Style>
+    <Style Selector="ComboBoxItem:selected /template/ TextBlock">
+        <Setter Property="Foreground" Value="{StaticResource BrushTextPrimary}" />
+    </Style>
 
+    <!--  ============================= CHECKBOX =============================  -->
+    <Style Selector="CheckBox">
+        <Setter Property="BorderBrush" Value="{StaticResource BrushBorderStrong}" />
+        <Setter Property="Foreground" Value="{StaticResource BrushTextSecondary}" />
+        <Setter Property="FontSize" Value="{StaticResource FontSizeMedium}" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Grid Margin="2" ColumnDefinitions="Auto,Auto">
+                    <Border
+                        x:Name="PART_Box"
+                        Width="16"
+                        Height="16"
+                        Background="Transparent"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="1.4"
+                        CornerRadius="4"
+                        DockPanel.Dock="Left">
+                        <Viewbox
+                            Width="11"
+                            Height="11"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center">
+                            <Path
+                                x:Name="PART_CheckMark"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Data="M 2,8 L 6,12 L 14,3"
+                                IsVisible="False"
+                                Stroke="White"
+                                StrokeLineCap="Round"
+                                StrokeThickness="2" />
+                        </Viewbox>
+                    </Border>
 
-    <!--  Presionado  -->
-    <!--<Style Selector="Slider.modern-slider:pressed /template/ Thumb#PART_Thumb">
-        <Setter Property="Width" Value="22" />
-        <Setter Property="Height" Value="22" />
-    </Style>-->
+                    <ContentPresenter
+                        Grid.Column="1"
+                        Margin="8,0,0,0"
+                        VerticalAlignment="Center"
+                        Content="{TemplateBinding Content}"
+                        Foreground="{TemplateBinding Foreground}" />
+                </Grid>
+            </ControlTemplate>
+        </Setter>
+    </Style>
 
-    <!--  Color del tramo activo (parte rellenada hasta el thumb)  -->
+    <Style Selector="CheckBox:pointerover /template/ Border#PART_Box">
+        <Setter Property="BorderBrush" Value="{StaticResource BrushAccent}" />
+    </Style>
+
+    <Style Selector="CheckBox:checked /template/ Border#PART_Box">
+        <Setter Property="Background" Value="{StaticResource BrushAccent}" />
+        <Setter Property="BorderBrush" Value="{StaticResource BrushAccent}" />
+    </Style>
+
+    <Style Selector="CheckBox:checked:pointerover /template/ Border#PART_Box">
+        <Setter Property="Background" Value="{StaticResource BrushAccentHover}" />
+        <Setter Property="BorderBrush" Value="{StaticResource BrushAccentHover}" />
+    </Style>
+
+    <Style Selector="CheckBox:checked /template/ Path#PART_CheckMark">
+        <Setter Property="IsVisible" Value="True" />
+    </Style>
+
+    <Style Selector="CheckBox:disabled">
+        <Setter Property="Opacity" Value="0.45" />
+    </Style>
+
+    <!--  Barra de estado: verde "success" solo cuando el lote se completó sin errores  -->
+    <Style Selector="Border.ok > Ellipse">
+        <Setter Property="Fill" Value="{StaticResource BrushSuccess}" />
+    </Style>
+    <Style Selector="Border.ok TextBlock">
+        <Setter Property="Foreground" Value="{StaticResource BrushSuccess}" />
+    </Style>
+
+    <!--  ============================= TOGGLESWITCH =============================  -->
+    <Style Selector="ToggleSwitch">
+        <Setter Property="Foreground" Value="{StaticResource BrushTextSecondary}" />
+    </Style>
+
+    <!--  ============================= DATAGRID =============================  -->
+    <Style Selector="DataGrid">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="RowBackground" Value="Transparent" />
+        <Setter Property="Foreground" Value="{StaticResource BrushTextPrimary}" />
+        <Setter Property="FontSize" Value="{StaticResource FontSizeMD}" />
+    </Style>
+
+    <Style Selector="DataGridColumnHeader">
+        <Setter Property="Background" Value="{StaticResource BrushBgPanelAlt}" />
+        <Setter Property="Foreground" Value="{StaticResource BrushTextMuted}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="BorderBrush" Value="{StaticResource BrushBorderSubtle}" />
+        <Setter Property="Padding" Value="12,10" />
+        <Setter Property="FontSize" Value="{StaticResource FontSizeXS}" />
+    </Style>
+
+    <Style Selector="DataGridColumnHeader TextBlock">
+        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+        <Setter Property="ToolTip.Tip">
+            <Setter.Value>
+                <Binding Path="Text" RelativeSource="{RelativeSource Self}" />
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style Selector="DataGridCell">
+        <Setter Property="Padding" Value="8,0" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+    <!--  ============================= ListBox Popup =============================  -->
+    <Style Selector="ListBox.dark-popup">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
+        <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto" />
+    </Style>
+
+    <Style Selector="ListBox.dark-popup ListBoxItem">
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding CornerRadius}">
+                    <ContentPresenter
+                        Margin="{TemplateBinding Padding}"
+                        VerticalAlignment="Center"
+                        Content="{TemplateBinding Content}"
+                        ContentTemplate="{TemplateBinding ContentTemplate}" />
+                </Border>
+            </ControlTemplate>
+        </Setter>
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Margin" Value="0" />
+        <Setter Property="Height" Value="36" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="FontSize" Value="{StaticResource FontSizeLarge}" />
+    </Style>
+
+    <Style Selector="ListBox.dark-popup ListBoxItem:pointerover">
+        <Setter Property="Background" Value="{StaticResource BrushBgElevated}" />
+        <Setter Property="CornerRadius" Value="0" />
+    </Style>
+
+    <Style Selector="ListBox.dark-popup ListBoxItem:selected">
+        <Setter Property="Background" Value="{StaticResource BrushAccentDim}" />
+        <Setter Property="CornerRadius" Value="0" />
+    </Style>
+
+    <Style Selector="ListBox.dark-popup ListBoxItem:selected:pointerover">
+        <Setter Property="Background" Value="{StaticResource BrushAccentDim}" />
+        <Setter Property="CornerRadius" Value="0" />
+    </Style>
+
+    <!--  ============================= SLIDERS (legado) =============================  -->
     <Style Selector="Slider.active-accent /template/ RepeatButton#PART_DecreaseButton">
         <Setter Property="Background" Value="{StaticResource BrushAccentSkyblue}" />
     </Style>
@@ -441,215 +788,7 @@
         <Setter Property="BorderThickness" Value="1" />
     </Style>
 
-    <!--  ============================= COMBOBOX =============================  -->
-    <!--  Selector de presets: fondo oscuro consistente con la paleta  -->
-    <Style Selector="ComboBox">
-        <Setter Property="Background" Value="{StaticResource BrushBgInput}" />
-        <Setter Property="BorderBrush" Value="{StaticResource BrushBorderDefault}" />
-        <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="Foreground" Value="{StaticResource BrushTextPrimary}" />
-        <Setter Property="MinHeight" Value="32" />
-        <Setter Property="CornerRadius" Value="6" />
-        <Setter Property="Padding" Value="10,4" />
-        <Setter Property="HorizontalContentAlignment" Value="Left" />
-    </Style>
-    <Style Selector="ComboBox:pointerover /template/ ContentPresenter#PART_ContentPresenter">
-        <Setter Property="BorderBrush" Value="{StaticResource BrushBorderStrong}" />
-    </Style>
-    <Style Selector="ComboBox:focus /template/ ContentPresenter#PART_ContentPresenter">
-        <Setter Property="BorderBrush" Value="{StaticResource BrushAccent}" />
-    </Style>
-    <Style Selector="ComboBoxItem">
-        <Setter Property="Background" Value="Transparent" />
-        <Setter Property="Foreground" Value="{StaticResource BrushTextPrimary}" />
-        <Setter Property="FontSize" Value="{StaticResource FontSizeLG}" />
-        <Setter Property="Padding" Value="10,6" />
-    </Style>
-    <Style Selector="ComboBoxItem:pointerover /template/ ContentPresenter#PART_ContentPresenter">
-        <Setter Property="Background" Value="{StaticResource BrushBgElevated}" />
-    </Style>
-    <Style Selector="ComboBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
-        <Setter Property="Background" Value="{StaticResource BrushAccentDim}" />
-    </Style>
-    <Style Selector="ComboBoxItem:selected /template/ TextBlock">
-        <Setter Property="Foreground" Value="{StaticResource BrushTextPrimary}" />
-    </Style>
-
-    <!--  ============================= CHECKBOX =============================  -->
-    <Style Selector="CheckBox">
-        <Setter Property="BorderBrush" Value="{StaticResource BrushBorderStrong}" />
-        <Setter Property="Foreground" Value="{StaticResource BrushTextSecondary}" />
-        <Setter Property="Template">
-            <ControlTemplate>
-                <Grid Margin="2" ColumnDefinitions="Auto,Auto">
-                    <!--  El cuadro del check  -->
-                    <Border
-                        x:Name="PART_Box"
-                        Width="16"
-                        Height="16"
-                        Background="Transparent"
-                        BorderBrush="{TemplateBinding BorderBrush}"
-                        BorderThickness="1.4"
-                        CornerRadius="3"
-                        DockPanel.Dock="Left">
-                        <Viewbox
-                            Width="11"
-                            Height="11"
-                            HorizontalAlignment="Center"
-                            VerticalAlignment="Center">
-                            <!--  La marca de verificación  -->
-                            <Path
-                                x:Name="PART_CheckMark"
-                                HorizontalAlignment="Center"
-                                VerticalAlignment="Center"
-                                Data="M 2,8 L 6,12 L 14,3"
-                                IsVisible="False"
-                                Stroke="White"
-                                StrokeLineCap="Round"
-                                StrokeThickness="2" />
-                        </Viewbox>
-
-                    </Border>
-
-                    <!--  EL CONTENIDO (texto)  -->
-                    <ContentPresenter
-                        Grid.Column="1"
-                        Margin="7,0,0,0"
-                        VerticalAlignment="Center"
-                        Content="{TemplateBinding Content}"
-                        Foreground="{TemplateBinding Foreground}" />
-                </Grid>
-            </ControlTemplate>
-        </Setter>
-    </Style>
-
-    <Style Selector="CheckBox:pointerover /template/ Border#PART_Box">
-        <Setter Property="BorderBrush" Value="{StaticResource BrushBorderStrong}" />
-    </Style>
-
-    <Style Selector="CheckBox:checked /template/ Border#PART_Box">
-        <Setter Property="Background" Value="{StaticResource BrushAccentDim}" />
-        <Setter Property="BorderBrush" Value="{StaticResource BrushAccent}" />
-    </Style>
-
-    <Style Selector="CheckBox:checked:pointerover /template/ Border#PART_Box">
-        <Setter Property="BorderBrush" Value="{StaticResource BrushAccentHover}" />
-    </Style>
-
-    <Style Selector="CheckBox:checked /template/ Path#PART_CheckMark">
-        <Setter Property="IsVisible" Value="True" />
-    </Style>
-
-    <Style Selector="CheckBox:disabled">
-        <Setter Property="Opacity" Value="0.45" />
-    </Style>
-
-    <!--  Barra de estado: verde "success" solo cuando el lote se completó sin errores  -->
-    <Style Selector="Border.ok > Ellipse">
-        <Setter Property="Fill" Value="{StaticResource BrushSuccess}" />
-    </Style>
-    <Style Selector="Border.ok TextBlock">
-        <Setter Property="Foreground" Value="{StaticResource BrushSuccess}" />
-    </Style>
-
-    <!--  ============================= TOGGLESWITCH =============================  -->
-    <Style Selector="ToggleSwitch">
-        <Setter Property="Foreground" Value="{StaticResource BrushTextSecondary}" />
-    </Style>
-
-    <!--  ============================= DATAGRID =============================  -->
-    <Style Selector="DataGrid">
-        <Setter Property="Background" Value="Transparent" />
-        <Setter Property="BorderThickness" Value="0" />
-        <Setter Property="RowBackground" Value="Transparent" />
-        <Setter Property="Foreground" Value="{StaticResource BrushTextPrimary}" />
-        <Setter Property="FontSize" Value="{StaticResource FontSizeLG}" />
-    </Style>
-
-    <Style Selector="DataGridColumnHeader">
-        <Setter Property="Background" Value="{StaticResource BrushBgPanelAlt}" />
-        <Setter Property="Foreground" Value="{StaticResource BrushTextSecondary}" />
-        <Setter Property="FontWeight" Value="SemiBold" />
-        <Setter Property="BorderBrush" Value="{StaticResource BrushBorderSubtle}" />
-        <Setter Property="Padding" Value="12,10" />
-        <Setter Property="FontSize" Value="{StaticResource FontSizeMD}" />
-    </Style>
-
-    <!--
-        Las cabeceras son el unico sitio donde una traduccion larga puede no caber: las
-        celdas ya traian TextTrimming propio. Con columnas Width="*" solo se recorta si
-        la ventana esta en su MinWidth, pero cuando ocurre se cortaba a pelo y se
-        derramaba sobre la columna vecina. Con puntos suspensivos al menos se degrada
-        limpio, y el ToolTip deja el texto completo disponible.
-    -->
-    <Style Selector="DataGridColumnHeader TextBlock">
-        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
-        <Setter Property="ToolTip.Tip">
-            <Setter.Value>
-                <Binding Path="Text" RelativeSource="{RelativeSource Self}" />
-            </Setter.Value>
-        </Setter>
-    </Style>
-
-    <Style Selector="DataGridCell">
-        <Setter Property="Padding" Value="8,0" />
-        <Setter Property="BorderThickness" Value="0" />
-        <Setter Property="VerticalAlignment" Value="Center" />
-    </Style>
-
-    <!--  ============================= ListBox Popup =============================  -->
-    <Style Selector="ListBox.dark-popup">
-        <Setter Property="Background" Value="Transparent" />
-        <Setter Property="BorderThickness" Value="0" />
-        <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
-        <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto" />
-    </Style>
-
-    <Style Selector="ListBox.dark-popup ListBoxItem">
-        <Setter Property="Template">
-            <ControlTemplate>
-                <Border Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding CornerRadius}">
-                    <ContentPresenter
-                        Margin="{TemplateBinding Padding}"
-                        VerticalAlignment="Center"
-                        Content="{TemplateBinding Content}"
-                        ContentTemplate="{TemplateBinding ContentTemplate}" />
-                </Border>
-            </ControlTemplate>
-        </Setter>
-        <Setter Property="Background" Value="Transparent" />
-        <Setter Property="Padding" Value="0" />
-        <Setter Property="Margin" Value="0" />
-        <Setter Property="Height" Value="38" />
-        <Setter Property="BorderThickness" Value="0" />
-    </Style>
-
-    <Style Selector="ListBox.dark-popup ListBoxItem:pointerover">
-        <Setter Property="Background" Value="{StaticResource BrushBgElevated}" />
-        <Setter Property="CornerRadius" Value="0" />
-    </Style>
-
-    <Style Selector="ListBox.dark-popup ListBoxItem:selected">
-        <Setter Property="Background" Value="{StaticResource BrushAccentDim}" />
-        <Setter Property="CornerRadius" Value="0" />
-    </Style>
-
-    <Style Selector="ListBox.dark-popup ListBoxItem:selected:pointerover">
-        <Setter Property="Background" Value="{StaticResource BrushAccentDim}" />
-        <Setter Property="CornerRadius" Value="0" />
-    </Style>
-
-    <Style Selector="FlyoutPresenter">
-        <Setter Property="Background" Value="{StaticResource BrushBgOverlay}" />
-        <Setter Property="Padding" Value="0,6" />
-        <Setter Property="Margin" Value="0,2" />
-        <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="CornerRadius" Value="8" />
-        <Setter Property="BorderBrush" Value="{StaticResource BrushBorderSubtle}" />
-    </Style>
-
-
-    <!--  Slider fade audio  -->
+    <!--  ============================= FADER VERTICAL (legado) =============================  -->
     <Style Selector="Slider.audioFader">
         <Setter Property="Orientation" Value="Vertical" />
         <Setter Property="MinWidth" Value="30" />
@@ -657,67 +796,97 @@
         <Setter Property="HorizontalAlignment" Value="Center" />
     </Style>
 
-    <!--  2. Arreglo definitivo del Riel de Incremento (El tramo superior: debe ser invisible/oscuro)  -->
     <Style Selector="Slider.AudioFader /template/ RepeatButton#PART_IncreaseButton">
-        <Setter Property="Background" Value="#14181F" />
+        <Setter Property="Background" Value="{StaticResource BrushBgInput}" />
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="Width" Value="4" />
         <Setter Property="HorizontalAlignment" Value="Center" />
     </Style>
 
-    <!--  3. Arreglo definitivo del Riel de Decremento (El tramo inferior: el Neón Azul que sube)  -->
     <Style Selector="Slider.AudioFader /template/ RepeatButton#PART_DecreaseButton">
-        <Setter Property="Background" Value="#00A2FF" />
+        <Setter Property="Background" Value="{StaticResource BrushAccent}" />
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="Width" Value="4" />
         <Setter Property="HorizontalAlignment" Value="Center" />
     </Style>
 
-    <!--  4. Diseño del Botón de Arrastre (Thumb Metálico con indicador azul)  -->
     <Style Selector="Slider.AudioFader /template/ Thumb">
         <Setter Property="Width" Value="26" />
         <Setter Property="Height" Value="38" />
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="Template">
             <ControlTemplate>
-                <!--  Contenedor en capas para el botón físico sin romper el Hit-Test  -->
                 <Grid>
-                    <!--  Cuerpo de metal con degradado y sombra de caída  -->
                     <Border
-                        BorderBrush="#111111"
+                        BorderBrush="#0A0C0F"
                         BorderThickness="1"
                         BoxShadow="0 4 6 0 #80000000"
                         CornerRadius="5">
                         <Border.Background>
                             <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
-                                <GradientStop Offset="0.0" Color="#737A85" />
-                                <GradientStop Offset="0.3" Color="#4A5059" />
-                                <GradientStop Offset="0.7" Color="#2B3036" />
-                                <GradientStop Offset="1.0" Color="#1C1F24" />
+                                <GradientStop Offset="0.0" Color="#454C55" />
+                                <GradientStop Offset="0.35" Color="#30363D" />
+                                <GradientStop Offset="1.0" Color="#1B1F24" />
                             </LinearGradientBrush>
                         </Border.Background>
                     </Border>
 
-                    <!--  Brillo de aluminio en el borde superior  -->
                     <Border
                         Height="1"
                         Margin="1,1,1,0"
                         VerticalAlignment="Top"
-                        Background="#55FFFFFF"
+                        Background="#33FFFFFF"
                         CornerRadius="4,4,0,0" />
 
-                    <!--  Línea indicadora azul horizontal central  -->
                     <Rectangle
                         Height="2"
-                        Margin="1,0"
+                        Margin="2,0"
                         HorizontalAlignment="Stretch"
                         VerticalAlignment="Center"
-                        Fill="#00A2FF" />
+                        Fill="{StaticResource BrushAccent}" />
                 </Grid>
             </ControlTemplate>
         </Setter>
     </Style>
 
+    <!--  ============================= Style Menu Path Icon =============================  -->
+	<Style Selector="MenuItem Path.MenuIcon">
+		<Setter Property="Width" Value="15"/>
+		<Setter Property="Height" Value="15"/>
+		<Setter Property="Margin" Value="1"/>
+		<Setter Property="Stretch" Value="Uniform"/>
+		<Setter Property="Fill" Value="Transparent"/>
+		<Setter Property="Stroke" Value="{Binding $parent[MenuItem].Foreground}"/>
+		<Setter Property="StrokeThickness" Value="1.65"/>
+		<Setter Property="StrokeLineCap" Value="Round"/>
+		<Setter Property="StrokeJoin" Value="Round"/>
+	</Style>
+	
+	<!--  ============================= Style segment Path Icon =============================  -->
+	<Style Selector="Button.segment Path.SegmentIcon">
+		<Setter Property="Width" Value="14"/>
+		<Setter Property="Height" Value="14"/>
+		<Setter Property="Margin" Value="1"/>
+		<Setter Property="Stretch" Value="Uniform"/>
+		<Setter Property="Fill" Value="Transparent"/>
+		<Setter Property="Stroke" Value="{Binding $parent[Button].Foreground}"/>
+		<Setter Property="StrokeThickness" Value="1.85"/>
+		<Setter Property="StrokeLineCap" Value="Round"/>
+		<Setter Property="StrokeJoin" Value="Round"/>
+	</Style>
+
+	<!--  Icono del control de modo: sigue al texto; acento solo si está activo  -->
+	<Style Selector="Button.mode Path.SegmentIcon">
+		<Setter Property="Width" Value="14"/>
+		<Setter Property="Height" Value="14"/>
+		<Setter Property="Stretch" Value="Uniform"/>
+		<Setter Property="Fill" Value="Transparent"/>
+		<Setter Property="Stroke" Value="{Binding $parent[Button].Foreground}"/>
+		<Setter Property="StrokeThickness" Value="1.9"/>
+		<Setter Property="StrokeLineCap" Value="Round"/>
+		<Setter Property="StrokeJoin" Value="Round"/>
+	</Style>
+	<Style Selector="Button.mode.active Path.SegmentIcon">
+		<Setter Property="Stroke" Value="{StaticResource BrushAccent}"/>
+	</Style>
 </Styles>
-
-
