@@ -164,7 +164,7 @@ namespace ElysiumAudio.Models
         // Mismas paletas del tema: skyblue para LUFS, teal para Peak, verde/ámbar/rojo
         // según cumplimiento de objetivo/techo en los resultados normalizados.
         private static readonly IBrush BrushMuted = Solid(0x6F, 0x78, 0x83);   // TextMuted
-        private static readonly IBrush BrushSky = Solid(0x6F, 0xB6, 0xFF);     // AccentSkyblue
+        private static readonly IBrush BrushSky = Solid(0x40, 0xBC, 0xE8);     // AccentSkyblue
         private static readonly IBrush BrushTeal = Solid(0x3F, 0xD0, 0xC0);    // AccentTeal
         private static readonly IBrush BrushGreen = Solid(0x44, 0xD6, 0x9A);   // Success
         private static readonly IBrush BrushAmber = Solid(0xF2, 0xB2, 0x3E);   // Warning

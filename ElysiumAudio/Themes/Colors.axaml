@@ -13,7 +13,7 @@
     <!--  Fondo de la ventana (lo más profundo)  -->
     <Color x:Key="BgBase">#0A0B0D</Color>
     <!--  Paneles principales  -->
-    <Color x:Key="BgPanel">#13151A</Color>
+    <Color x:Key="BgPanel">#14161C</Color>
     <!--  Superficies hundidas / tarjetas interiores  -->
     <Color x:Key="BgPanelAlt">#0E1013</Color>
     <!--  Inputs y campos  -->

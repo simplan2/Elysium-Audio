@@ -80,7 +80,7 @@
                         LetterSpacing="0.8"
                         Text="{l10n:Localize AppVersion}" />
                     <TextBlock
-                        HorizontalAlignment="Right"
+                        HorizontalAlignment="Center"
                         FontSize="{StaticResource FontSizeXS}"
                         FontWeight="SemiBold"
                         Foreground="{StaticResource BrushAccent}"
