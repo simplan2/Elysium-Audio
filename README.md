@@ -68,11 +68,11 @@ La última versión disponible es **v1.0.0**.
 
 | Versión | Formato | Archivo |
 |---|---|---|
-| Instalador | EXE (x64) | `ElysiumAudio-v1.0.0-win-x64-setup.exe` |
-| Portable | ZIP (x64) | `ElysiumAudio-v1.0.0-win-x64.zip` |
+| Instalador | EXE (x64) | `elysiumaudio-1.0.0-x64.exe` |
+| Portable | ZIP (x64) | `elysiumaudio-1.0.0-x64-portable.zip` |
 
-- [Instalador (.exe)](https://github.com/simplan2/Elysium-Audio/releases/download/v1.0.0/ElysiumAudio-v1.0.0-win-x64-setup.exe) _(actualizar URL cuando se suba a Releases)_
-- [Portable (.zip)](https://github.com/simplan2/Elysium-Audio/releases/download/v1.0.0/ElysiumAudio-v1.0.0-win-x64.zip) _(actualizar URL cuando se suba a Releases)_
+- [Instalador (.exe)](https://github.com/simplan2/Elysium-Audio/releases/download/v1.0.0/elysiumaudio-1.0.0-x64.exe)
+- [Portable (.zip)](https://github.com/simplan2/Elysium-Audio/releases/download/v1.0.0/elysiumaudio-1.0.0-x64-portable.zip)
 
 El **instalador** añade una entrada en el menú Inicio, crea un acceso directo y permite desinstalar desde "Agregar o quitar programas". La **versión portable** no instala nada: extrae la carpeta en cualquier sitio y ejecuta `ElysiumAudio.exe`.
 
